@@ -1,7 +1,8 @@
-# DSH-ABench-Basic — DSH 分级 Agentic 评测：出题与验证流程包
+# DSH-ABench-Basic
+# DSH 分级 Agentic 评测：基础题目出题与验证包
 
 DSH（DeepSeek Harness）真实环境 agentic 评测的**出题与验证完整流程包**：
-难度量化体系、题目生成规范、评测脚本与验证规范。自包含——本文件即出题与验证主规范。
+难度量化体系、题目生成规范、评测脚本与验证规范。本文件即出题与验证主规范。
 
 ## 目录
 
