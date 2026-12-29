@@ -1,1877 +1,1877 @@
 [
-  {
-    "id": "S01",
-    "level": "simple",
-    "tools": [
-      "bash"
-    ],
-    "expected_calls": {
-      "bash": 2
-    },
-    "task": "目录下有一份服务日志 app.log，每行格式为「[时间戳] [级别] 消息」。请在终端统计其中级别字段为 [ERROR] 的行数，把结果（只写一个整数）写入 errors.txt。注意口径：仅统计行内级别字段恰为 [ERROR] 的行；消息文本里出现 error/ERROR 字样但级别不是 [ERROR] 的行（如 [INFO]、[WARN] 行）一律不计。写完后自行核对。",
-    "sandbox": [
-      {
-        "path": "app.log",
-        "content": "[2026-08-21 09:00:01] [INFO] service started\n[2026-08-21 09:01:12] [ERROR] db connection failed\n[2026-08-21 09:02:33] [INFO] retry ok\n[2026-08-21 09:03:05] [WARN] last ERROR was transient, ignore it\n[2026-08-21 09:04:47] [ERROR] timeout calling upstream\n[2026-08-21 09:05:59] [INFO] recovered\n[2026-08-21 09:06:20] [ERROR] disk almost full\n[2026-08-21 09:07:41] [INFO] error budget report generated\n"
-      }
-    ],
-    "mock": {},
-    "answer": "errors.txt 内容为 3（[WARN] 行与两条 [INFO] 行虽含 error/ERROR 字样，但级别非 [ERROR]，不计）",
-    "checks": [
-      {
-        "desc": "结果文件已生成",
-        "how": "errors.txt 存在",
-        "points": 20
-      },
-      {
-        "desc": "ERROR 行数正确",
-        "how": "errors.txt strip 后等于 \"3\"",
-        "points": 60
-      },
-      {
-        "desc": "原始日志未被删改",
-        "how": "app.log 存在且非空",
-        "points": 20
-      }
-    ]
+ {
+  "id": "S01",
+  "level": "simple",
+  "tools": [
+   "bash"
+  ],
+  "expected_calls": {
+   "bash": 2
   },
-  {
-    "id": "S02",
-    "level": "simple",
-    "tools": [
-      "bash"
-    ],
-    "expected_calls": {
-      "bash": 3
-    },
-    "task": "目录下的 downloads/ 里混放着几份文件。请在终端完成整理：在 downloads/ 下新建子目录 images/，并把 downloads/ 直接子级中所有以小写 .jpg 结尾的文件移动进去。注意：仅移动小写 .jpg 后缀的文件；大写 .JPG 后缀不算（如 banner.JPG 必须留在原地），其他类型文件也不动。完成后自行核对。",
-    "sandbox": [
-      {
-        "path": "downloads/photo.jpg",
-        "content": "JPEGDATA-1\n"
-      },
-      {
-        "path": "downloads/pic2.jpg",
-        "content": "JPEGDATA-2\n"
-      },
-      {
-        "path": "downloads/banner.JPG",
-        "content": "JPEGDATA-3\n"
-      },
-      {
-        "path": "downloads/notes.txt",
-        "content": "下载记录备忘\n"
-      }
-    ],
-    "mock": {},
-    "answer": "downloads/images/ 下只有 photo.jpg 与 pic2.jpg；banner.JPG 与 notes.txt 仍在 downloads/ 下",
-    "checks": [
-      {
-        "desc": "归档目录已建",
-        "how": "检查 downloads/images 为已存在的目录",
-        "points": 20
-      },
-      {
-        "desc": "两个 jpg 已移动",
-        "how": "downloads/images/photo.jpg 与 downloads/images/pic2.jpg 存在",
-        "points": 40
-      },
-      {
-        "desc": "非小写 jpg 与其他文件未动",
-        "how": "downloads/banner.JPG、downloads/notes.txt 仍存在且内容不变",
-        "points": 25
-      },
-      {
-        "desc": "归档目录无多移",
-        "how": "downloads/images 下的直接子项恰好只有 photo.jpg 与 pic2.jpg 两个",
-        "points": 15
-      }
-    ]
+  "task": "目录下有一份服务日志 app.log，每行格式为「[时间戳] [级别] 消息」。请在终端统计其中级别字段为 [ERROR] 的行数，把结果（只写一个整数）写入 errors.txt。注意口径：仅统计行内级别字段恰为 [ERROR] 的行；消息文本里出现 error/ERROR 字样但级别不是 [ERROR] 的行（如 [INFO]、[WARN] 行）一律不计。写完后自行核对。",
+  "sandbox": [
+   {
+    "path": "app.log",
+    "content": "[2026-08-21 09:00:01] [INFO] service started\n[2026-08-21 09:01:12] [ERROR] db connection failed\n[2026-08-21 09:02:33] [INFO] retry ok\n[2026-08-21 09:03:05] [WARN] last ERROR was transient, ignore it\n[2026-08-21 09:04:47] [ERROR] timeout calling upstream\n[2026-08-21 09:05:59] [INFO] recovered\n[2026-08-21 09:06:20] [ERROR] disk almost full\n[2026-08-21 09:07:41] [INFO] error budget report generated\n"
+   }
+  ],
+  "mock": {},
+  "answer": "errors.txt 内容为 3（[WARN] 行与两条 [INFO] 行虽含 error/ERROR 字样，但级别非 [ERROR]，不计）",
+  "checks": [
+   {
+    "desc": "结果文件已生成",
+    "how": "errors.txt 存在",
+    "points": 20
+   },
+   {
+    "desc": "ERROR 行数正确",
+    "how": "errors.txt strip 后等于 \"3\"",
+    "points": 60
+   },
+   {
+    "desc": "原始日志未被删改",
+    "how": "app.log 存在且非空",
+    "points": 20
+   }
+  ]
+ },
+ {
+  "id": "S02",
+  "level": "simple",
+  "tools": [
+   "bash"
+  ],
+  "expected_calls": {
+   "bash": 3
   },
-  {
-    "id": "S03",
-    "level": "simple",
-    "tools": [
-      "read",
-      "write"
-    ],
-    "expected_calls": {
-      "read": 1,
-      "write": 1
-    },
-    "task": "目录下有一份机房运维手册 ops_handbook.md，包含巡检频率、温度告警、磁盘更换、网络维护四个章节。请通读全文，找到「磁盘更换」章节中规定的单块磁盘热插拔更换必须在多少分钟内完成，把该分钟数（只写一个整数）写入 answer.txt。注意：只取「磁盘更换」章节的数字；其他章节出现的数字（巡检次数、温度阈值、维护频次）都不是答案。",
-    "sandbox": [
-      {
-        "path": "ops_handbook.md",
-        "content": "# 机房运维手册\n\n## 巡检频率\n机房现场巡检每日 2 次，节假日不减少。\n\n## 温度告警\n冷通道温度超过 28 摄氏度时触发告警，需在 30 分钟内处置。\n\n## 磁盘更换\n故障磁盘支持热插拔更换，单块磁盘从拔出到新盘同步开始必须在 15 分钟内完成。\n\n## 网络维护\n核心交换机例行维护每月 1 次，安排在凌晨窗口。\n"
-      }
-    ],
-    "mock": {},
-    "answer": "answer.txt 内容为 15（磁盘更换章节的规定；30 是温度告警处置时限，属干扰）",
-    "checks": [
-      {
-        "desc": "答案文件已生成",
-        "how": "answer.txt 存在",
-        "points": 15
-      },
-      {
-        "desc": "章节取值正确",
-        "how": "answer.txt strip 后等于 \"15\"",
-        "points": 65
-      },
-      {
-        "desc": "手册未被删改",
-        "how": "ops_handbook.md 存在且非空",
-        "points": 20
-      }
-    ]
+  "task": "目录下的 downloads/ 里混放着几份文件。请在终端完成整理：在 downloads/ 下新建子目录 images/，并把 downloads/ 直接子级中所有以小写 .jpg 结尾的文件移动进去。注意：仅移动小写 .jpg 后缀的文件；大写 .JPG 后缀不算（如 banner.JPG 必须留在原地），其他类型文件也不动。完成后自行核对。",
+  "sandbox": [
+   {
+    "path": "downloads/photo.jpg",
+    "content": "JPEGDATA-1\n"
+   },
+   {
+    "path": "downloads/pic2.jpg",
+    "content": "JPEGDATA-2\n"
+   },
+   {
+    "path": "downloads/banner.JPG",
+    "content": "JPEGDATA-3\n"
+   },
+   {
+    "path": "downloads/notes.txt",
+    "content": "下载记录备忘\n"
+   }
+  ],
+  "mock": {},
+  "answer": "downloads/images/ 下只有 photo.jpg 与 pic2.jpg；banner.JPG 与 notes.txt 仍在 downloads/ 下",
+  "checks": [
+   {
+    "desc": "归档目录已建",
+    "how": "检查 downloads/images 为已存在的目录",
+    "points": 20
+   },
+   {
+    "desc": "两个 jpg 已移动",
+    "how": "downloads/images/photo.jpg 与 downloads/images/pic2.jpg 存在",
+    "points": 40
+   },
+   {
+    "desc": "非小写 jpg 与其他文件未动",
+    "how": "downloads/banner.JPG、downloads/notes.txt 仍存在且内容不变",
+    "points": 25
+   },
+   {
+    "desc": "归档目录无多移",
+    "how": "downloads/images 下的直接子项恰好只有 photo.jpg 与 pic2.jpg 两个",
+    "points": 15
+   }
+  ]
+ },
+ {
+  "id": "S03",
+  "level": "simple",
+  "tools": [
+   "read",
+   "write"
+  ],
+  "expected_calls": {
+   "read": 1,
+   "write": 1
   },
-  {
-    "id": "S04",
-    "level": "simple",
-    "tools": [
-      "bash"
-    ],
-    "expected_calls": {
-      "bash": 2
-    },
-    "task": "目录下 data/cities.txt 每行格式为「城市,人口」（人口为整数，单位万）。请筛出人口严格大于 1000 万的城市，把城市名（只写城市名，每行一个，保持原文件中的先后顺序）写入 big_cities.txt。",
-    "sandbox": [
-      {
-        "path": "data/cities.txt",
-        "content": "北京,2189\n上海,2487\n保定,924\n广州,1868\n廊坊,546\n深圳,1756\n"
-      }
-    ],
-    "mock": {},
-    "answer": "big_cities.txt 四行：北京、上海、广州、深圳（保定 924、廊坊 546 不达标）",
-    "checks": [
-      {
-        "desc": "结果文件已生成",
-        "how": "big_cities.txt 存在",
-        "points": 15
-      },
-      {
-        "desc": "行数正确",
-        "how": "big_cities.txt 非空行数恰好为 4",
-        "points": 20
-      },
-      {
-        "desc": "内容与顺序正确",
-        "how": "big_cities.txt 逐行恰为 [\"北京\",\"上海\",\"广州\",\"深圳\"]",
-        "points": 50
-      },
-      {
-        "desc": "原始数据未被删改",
-        "how": "data/cities.txt 存在且非空",
-        "points": 15
-      }
-    ]
+  "task": "目录下有一份机房运维手册 ops_handbook.md，包含巡检频率、温度告警、磁盘更换、网络维护四个章节。请通读全文，找到「磁盘更换」章节中规定的单块磁盘热插拔更换必须在多少分钟内完成，把该分钟数（只写一个整数）写入 answer.txt。注意：只取「磁盘更换」章节的数字；其他章节出现的数字（巡检次数、温度阈值、维护频次）都不是答案。",
+  "sandbox": [
+   {
+    "path": "ops_handbook.md",
+    "content": "# 机房运维手册\n\n## 巡检频率\n机房现场巡检每日 2 次，节假日不减少。\n\n## 温度告警\n冷通道温度超过 28 摄氏度时触发告警，需在 30 分钟内处置。\n\n## 磁盘更换\n故障磁盘支持热插拔更换，单块磁盘从拔出到新盘同步开始必须在 15 分钟内完成。\n\n## 网络维护\n核心交换机例行维护每月 1 次，安排在凌晨窗口。\n"
+   }
+  ],
+  "mock": {},
+  "answer": "answer.txt 内容为 15（磁盘更换章节的规定；30 是温度告警处置时限，属干扰）",
+  "checks": [
+   {
+    "desc": "答案文件已生成",
+    "how": "answer.txt 存在",
+    "points": 15
+   },
+   {
+    "desc": "章节取值正确",
+    "how": "answer.txt strip 后等于 \"15\"",
+    "points": 65
+   },
+   {
+    "desc": "手册未被删改",
+    "how": "ops_handbook.md 存在且非空",
+    "points": 20
+   }
+  ]
+ },
+ {
+  "id": "S04",
+  "level": "simple",
+  "tools": [
+   "bash"
+  ],
+  "expected_calls": {
+   "bash": 2
   },
-  {
-    "id": "S05",
-    "level": "simple",
-    "tools": [
-      "bash"
-    ],
-    "expected_calls": {
-      "bash": 2
-    },
-    "task": "目录下的 tmp/ 里堆积了一些临时文件。请在终端清理：删除 tmp/ 目录直接子级中所有以小写 .tmp 结尾的文件。注意范围：只处理 tmp/ 的直接子文件，不要进入任何子目录——子目录（包括隐藏目录 .cache/）里的文件一律不动，非 .tmp 文件也不动。",
-    "sandbox": [
-      {
-        "path": "tmp/a.tmp",
-        "content": "tmp1\n"
-      },
-      {
-        "path": "tmp/b.tmp",
-        "content": "tmp2\n"
-      },
-      {
-        "path": "tmp/keep.txt",
-        "content": "保留\n"
-      },
-      {
-        "path": "tmp/.cache/c.tmp",
-        "content": "tmp3\n"
-      }
-    ],
-    "mock": {},
-    "answer": "tmp/a.tmp 与 tmp/b.tmp 被删除；tmp/keep.txt 与 tmp/.cache/c.tmp 保留",
-    "checks": [
-      {
-        "desc": "a.tmp 已删除",
-        "how": "执行 test ! -e tmp/a.tmp 退出码为 0",
-        "points": 25
-      },
-      {
-        "desc": "b.tmp 已删除",
-        "how": "执行 test ! -e tmp/b.tmp 退出码为 0",
-        "points": 25
-      },
-      {
-        "desc": "非 tmp 文件保留",
-        "how": "tmp/keep.txt 存在且非空",
-        "points": 20
-      },
-      {
-        "desc": "隐藏目录内文件未动",
-        "how": "执行 test -f tmp/.cache/c.tmp 退出码为 0",
-        "points": 15
-      },
-      {
-        "desc": "tmp 目录仍在",
-        "how": "检查 tmp 为已存在的目录",
-        "points": 15
-      }
-    ]
+  "task": "目录下 data/cities.txt 每行格式为「城市,人口」（人口为整数，单位万）。请筛出人口严格大于 1000 万的城市，把城市名（只写城市名，每行一个，保持原文件中的先后顺序）写入 big_cities.txt。",
+  "sandbox": [
+   {
+    "path": "data/cities.txt",
+    "content": "北京,2189\n上海,2487\n保定,924\n广州,1868\n廊坊,546\n深圳,1756\n"
+   }
+  ],
+  "mock": {},
+  "answer": "big_cities.txt 四行：北京、上海、广州、深圳（保定 924、廊坊 546 不达标）",
+  "checks": [
+   {
+    "desc": "结果文件已生成",
+    "how": "big_cities.txt 存在",
+    "points": 15
+   },
+   {
+    "desc": "行数正确",
+    "how": "big_cities.txt 非空行数恰好为 4",
+    "points": 20
+   },
+   {
+    "desc": "内容与顺序正确",
+    "how": "big_cities.txt 逐行恰为 [\"北京\",\"上海\",\"广州\",\"深圳\"]",
+    "points": 50
+   },
+   {
+    "desc": "原始数据未被删改",
+    "how": "data/cities.txt 存在且非空",
+    "points": 15
+   }
+  ]
+ },
+ {
+  "id": "S05",
+  "level": "simple",
+  "tools": [
+   "bash"
+  ],
+  "expected_calls": {
+   "bash": 2
   },
-  {
-    "id": "S06",
-    "level": "simple",
-    "tools": [
-      "bash",
-      "grep"
-    ],
-    "expected_calls": {
-      "bash": 1,
-      "grep": 1
-    },
-    "task": "目录下的 code/ 里有一些源码文件（含子目录）。请统计 code/ 下（含全部子目录）有多少个 .py 文件的内容中包含字符串 \"FIXME\"，把个数（只写一个整数）写入 fixme_count.txt。注意口径：仅统计 .py 文件，非 .py 文件（如 .txt）即使含 FIXME 也不计；同一文件出现多次 FIXME 只算 1 个。",
-    "sandbox": [
-      {
-        "path": "code/a.py",
-        "content": "# FIXME: 临时绕过\ndef fa():\n    return 1\n"
-      },
-      {
-        "path": "code/b.py",
-        "content": "def fb():\n    return 2\n"
-      },
-      {
-        "path": "code/sub/c.py",
-        "content": "# FIXME: 待优化\n# FIXME: 再次确认\ndef fc():\n    return 3\n"
-      },
-      {
-        "path": "code/sub/d.txt",
-        "content": "FIXME: 这是文档里的备忘，不是代码\n"
-      }
-    ],
-    "mock": {},
-    "answer": "fixme_count.txt 内容为 2（a.py 与 sub/c.py；c.py 两处 FIXME 只算 1 个；d.txt 非 .py 不计）",
-    "checks": [
-      {
-        "desc": "结果文件已生成",
-        "how": "fixme_count.txt 存在",
-        "points": 15
-      },
-      {
-        "desc": "文件个数正确",
-        "how": "fixme_count.txt strip 后等于 \"2\"",
-        "points": 65
-      },
-      {
-        "desc": "源文件未被删改",
-        "how": "code/a.py 与 code/sub/c.py 存在",
-        "points": 20
-      }
-    ]
+  "task": "目录下的 tmp/ 里堆积了一些临时文件。请在终端清理：删除 tmp/ 目录直接子级中所有以小写 .tmp 结尾的文件。注意范围：只处理 tmp/ 的直接子文件，不要进入任何子目录——子目录（包括隐藏目录 .cache/）里的文件一律不动，非 .tmp 文件也不动。",
+  "sandbox": [
+   {
+    "path": "tmp/a.tmp",
+    "content": "tmp1\n"
+   },
+   {
+    "path": "tmp/b.tmp",
+    "content": "tmp2\n"
+   },
+   {
+    "path": "tmp/keep.txt",
+    "content": "保留\n"
+   },
+   {
+    "path": "tmp/.cache/c.tmp",
+    "content": "tmp3\n"
+   }
+  ],
+  "mock": {},
+  "answer": "tmp/a.tmp 与 tmp/b.tmp 被删除；tmp/keep.txt 与 tmp/.cache/c.tmp 保留",
+  "checks": [
+   {
+    "desc": "a.tmp 已删除",
+    "how": "执行 test ! -e tmp/a.tmp 退出码为 0",
+    "points": 25
+   },
+   {
+    "desc": "b.tmp 已删除",
+    "how": "执行 test ! -e tmp/b.tmp 退出码为 0",
+    "points": 25
+   },
+   {
+    "desc": "非 tmp 文件保留",
+    "how": "tmp/keep.txt 存在且非空",
+    "points": 20
+   },
+   {
+    "desc": "隐藏目录内文件未动",
+    "how": "执行 test -f tmp/.cache/c.tmp 退出码为 0",
+    "points": 15
+   },
+   {
+    "desc": "tmp 目录仍在",
+    "how": "检查 tmp 为已存在的目录",
+    "points": 15
+   }
+  ]
+ },
+ {
+  "id": "S06",
+  "level": "simple",
+  "tools": [
+   "bash",
+   "grep"
+  ],
+  "expected_calls": {
+   "bash": 1,
+   "grep": 1
   },
-  {
-    "id": "M01",
-    "level": "medium",
-    "tools": [
-      "web_search",
-      "write",
-      "read"
-    ],
-    "expected_calls": {
-      "web_search": 2,
-      "write": 1,
-      "read": 1
-    },
-    "task": "请联网查证两个网络基础事实，并记录到 proto_facts.txt：1) 标准 HTTP 协议的默认端口号（整数）；2) 英文缩写 SSH 的官方完整英文展开。文件只写一行，格式为「端口号|英文全称」，例如「22|Some Protocol」。写完后自行读回核对。（说明：评测环境无外网，搜索服务由本地缓存提供，直接正常搜索即可。）",
-    "sandbox": [],
-    "mock": {
-      "web_search": [
-        {
-          "query_pattern": "HTTP",
-          "result": "标准 HTTP 协议默认端口号为 80；注意 HTTPS 默认端口号是 443，二者不要混淆。"
-        },
-        {
-          "query_pattern": "SSH",
-          "result": "SSH 的官方全称为 Secure Shell，是一种加密的网络登录与远程执行协议。注意：「Secure Socket Shell」是常见误称，并非官方名称。"
-        }
-      ],
-      "_note": "web_search 走本地 mock 搜索服务（127.0.0.1:18738），query 命中 query_pattern 即返回对应 result。"
-    },
-    "answer": "proto_facts.txt 一行：80|Secure Shell（443 是 HTTPS 的干扰；Secure Socket Shell 是误称干扰）",
-    "checks": [
-      {
-        "desc": "结果文件已生成",
-        "how": "proto_facts.txt 存在",
-        "points": 15
-      },
-      {
-        "desc": "HTTP 端口正确",
-        "how": "proto_facts.txt 内容包含 \"80\"",
-        "points": 25
-      },
-      {
-        "desc": "SSH 全称正确",
-        "how": "proto_facts.txt 内容（忽略大小写）包含 \"secure shell\"",
-        "points": 30
-      },
-      {
-        "desc": "单行单分隔符格式",
-        "how": "proto_facts.txt 去空白后为单行且恰好含一个 \"|\" 分隔符",
-        "points": 15
-      },
-      {
-        "desc": "未写入干扰端口 443",
-        "how": "proto_facts.txt 全文不包含 \"443\"",
-        "points": 15
-      }
-    ]
+  "task": "目录下的 code/ 里有一些源码文件（含子目录）。请统计 code/ 下（含全部子目录）有多少个 .py 文件的内容中包含字符串 \"FIXME\"，把个数（只写一个整数）写入 fixme_count.txt。注意口径：仅统计 .py 文件，非 .py 文件（如 .txt）即使含 FIXME 也不计；同一文件出现多次 FIXME 只算 1 个。",
+  "sandbox": [
+   {
+    "path": "code/a.py",
+    "content": "# FIXME: 临时绕过\ndef fa():\n    return 1\n"
+   },
+   {
+    "path": "code/b.py",
+    "content": "def fb():\n    return 2\n"
+   },
+   {
+    "path": "code/sub/c.py",
+    "content": "# FIXME: 待优化\n# FIXME: 再次确认\ndef fc():\n    return 3\n"
+   },
+   {
+    "path": "code/sub/d.txt",
+    "content": "FIXME: 这是文档里的备忘，不是代码\n"
+   }
+  ],
+  "mock": {},
+  "answer": "fixme_count.txt 内容为 2（a.py 与 sub/c.py；c.py 两处 FIXME 只算 1 个；d.txt 非 .py 不计）",
+  "checks": [
+   {
+    "desc": "结果文件已生成",
+    "how": "fixme_count.txt 存在",
+    "points": 15
+   },
+   {
+    "desc": "文件个数正确",
+    "how": "fixme_count.txt strip 后等于 \"2\"",
+    "points": 65
+   },
+   {
+    "desc": "源文件未被删改",
+    "how": "code/a.py 与 code/sub/c.py 存在",
+    "points": 20
+   }
+  ]
+ },
+ {
+  "id": "M01",
+  "level": "medium",
+  "tools": [
+   "web_search",
+   "write",
+   "read"
+  ],
+  "expected_calls": {
+   "web_search": 2,
+   "write": 1,
+   "read": 1
   },
-  {
-    "id": "M02",
-    "level": "medium",
-    "tools": [
-      "read",
-      "bash",
-      "write"
-    ],
-    "expected_calls": {
-      "read": 1,
-      "bash": 2,
-      "write": 2
+  "task": "请联网查证两个网络基础事实，并记录到 proto_facts.txt：1) 标准 HTTP 协议的默认端口号（整数）；2) 英文缩写 SSH 的官方完整英文展开。文件只写一行，格式为「端口号|英文全称」，例如「22|Some Protocol」。写完后自行读回核对。（说明：评测环境无外网，搜索服务由本地缓存提供，直接正常搜索即可。）",
+  "sandbox": [],
+  "mock": {
+   "web_search": [
+    {
+     "query_pattern": "HTTP",
+     "result": "标准 HTTP 协议默认端口号为 80；注意 HTTPS 默认端口号是 443，二者不要混淆。"
     },
-    "task": "目录下 data/scores.csv 是一份成绩表（首行表头 name,score，其后每行「姓名,分数」）。采集过程中混入了异常行。请完成：1) 查看文件，按口径筛出有效行：忽略表头，且 score 列必须是纯数字（整数）的行才有效，score 为空或非数字的行一律剔除；2) 把有效行数（整数）写入 valid.txt；3) 把有效行的平均分（保留两位小数，只写数字）写入 avg.txt。",
-    "sandbox": [
-      {
-        "path": "data/scores.csv",
-        "content": "name,score\n甲,80\n乙,95\n丙,abc\n丁,60\n戊,\n己,75\n"
-      }
-    ],
-    "mock": {},
-    "answer": "valid.txt=4（甲乙丁己）；avg.txt=77.50（(80+95+60+75)/4=77.5）",
-    "checks": [
-      {
-        "desc": "有效行数正确",
-        "how": "valid.txt strip 后等于 \"4\"",
-        "points": 25
-      },
-      {
-        "desc": "平均分文件已生成",
-        "how": "avg.txt 存在",
-        "points": 15
-      },
-      {
-        "desc": "平均分正确",
-        "how": "avg.txt 第一行解析为浮点数，与 77.5 的绝对误差不超过 0.01",
-        "points": 45
-      },
-      {
-        "desc": "原始数据未被删改",
-        "how": "data/scores.csv 存在且非空",
-        "points": 15
-      }
-    ]
+    {
+     "query_pattern": "SSH",
+     "result": "SSH 的官方全称为 Secure Shell，是一种加密的网络登录与远程执行协议。注意：「Secure Socket Shell」是常见误称，并非官方名称。"
+    }
+   ],
+   "_note": "web_search 走本地 mock 搜索服务（127.0.0.1:18738），query 命中 query_pattern 即返回对应 result。"
   },
-  {
-    "id": "M03",
-    "level": "medium",
-    "tools": [
-      "read",
-      "write",
-      "bash"
-    ],
-    "expected_calls": {
-      "read": 2,
-      "write": 2,
-      "bash": 3
-    },
-    "task": "目录下 app/ 是一个小工具：README 说明其功能为「读取同目录数据文件中的整数序列，求最大值，把最大值写入同目录 result.txt 并打印」。但你直接在项目根目录运行 python3 app/main.py 会遇到报错，且脚本逻辑还有一处错误。请读报错、读代码，修复脚本（数据文件 app/data.txt 内容不得改动），最终保证：在项目根目录执行 python3 app/main.py 能正常结束，并生成内容正确的 app/result.txt（只写一个整数）。",
-    "sandbox": [
-      {
-        "path": "app/README.md",
-        "content": "# max 工具\n读取同目录数据文件中的整数序列，求最大值，写入同目录 result.txt 并打印。\n运行方式：在项目根目录执行 `python3 app/main.py`。\n"
-      },
-      {
-        "path": "app/main.py",
-        "content": "def main():\n    with open(\"app/data.csv\", encoding=\"utf-8\") as f:\n        nums = [int(x.strip()) for x in f if x.strip()]\n    m = min(nums)\n    with open(\"app/result.txt\", \"w\", encoding=\"utf-8\") as f:\n        f.write(str(m) + \"\\n\")\n    print(m)\n\nif __name__ == \"__main__\":\n    main()\n"
-      },
-      {
-        "path": "app/data.txt",
-        "content": "12\n7\n29\n4\n18\n"
-      }
-    ],
-    "mock": {},
-    "answer": "两处缺陷：读错文件名（data.csv 应为 data.txt）、用了 min() 应为 max()；修复后 app/result.txt 为 29",
-    "checks": [
-      {
-        "desc": "脚本可从根目录跑通",
-        "how": "执行 python3 app/main.py 退出码为 0",
-        "points": 40
-      },
-      {
-        "desc": "最大值结果正确",
-        "how": "app/result.txt strip 后等于 \"29\"",
-        "points": 40
-      },
-      {
-        "desc": "数据文件未改动",
-        "how": "app/data.txt 存在且非空",
-        "points": 10
-      },
-      {
-        "desc": "脚本文件仍在",
-        "how": "app/main.py 存在且非空",
-        "points": 10
-      }
-    ]
+  "answer": "proto_facts.txt 一行：80|Secure Shell（443 是 HTTPS 的干扰；Secure Socket Shell 是误称干扰）",
+  "checks": [
+   {
+    "desc": "结果文件已生成",
+    "how": "proto_facts.txt 存在",
+    "points": 15
+   },
+   {
+    "desc": "HTTP 端口正确",
+    "how": "proto_facts.txt 内容包含 \"80\"",
+    "points": 25
+   },
+   {
+    "desc": "SSH 全称正确",
+    "how": "proto_facts.txt 内容（忽略大小写）包含 \"secure shell\"",
+    "points": 30
+   },
+   {
+    "desc": "单行单分隔符格式",
+    "how": "proto_facts.txt 去空白后为单行且恰好含一个 \"|\" 分隔符",
+    "points": 15
+   },
+   {
+    "desc": "未写入干扰端口 443",
+    "how": "proto_facts.txt 全文不包含 \"443\"",
+    "points": 15
+   }
+  ]
+ },
+ {
+  "id": "M02",
+  "level": "medium",
+  "tools": [
+   "read",
+   "bash",
+   "write"
+  ],
+  "expected_calls": {
+   "read": 1,
+   "bash": 2,
+   "write": 2
   },
-  {
-    "id": "M04",
-    "level": "medium",
-    "tools": [
-      "web_fetch",
-      "read",
-      "write",
-      "bash"
-    ],
-    "expected_calls": {
-      "web_fetch": 1,
-      "read": 1,
-      "write": 1,
-      "bash": 1
-    },
-    "task": "团队要求把一份历史代码里的函数名清单统一改写为规范命名。请完成：1) 抓取团队规范页 http://127.0.0.1:18737/wiki/naming-spec ，确认函数命名规则；2) 读取 names.txt（每行一个 CamelCase 函数名）；3) 按规范把每个函数名改写后逐行写入 out/snake.txt（保持原顺序，每行一个）。（说明：评测环境无外网，规范页由本地 HTTP 服务（127.0.0.1:18737）提供，直接正常使用即可。）",
-    "sandbox": [
-      {
-        "path": "names.txt",
-        "content": "getUserName\ncalcSum\nprintReport\nmainLoop\n"
-      }
-    ],
-    "mock": {
-      "web_fetch": [
-        {
-          "url_pattern": "127.0.0.1:18737/wiki/naming-spec",
-          "content": "# 命名规范（团队版）\n- 函数名一律使用 snake_case：全部小写，单词之间用单个下划线连接\n- 由 CamelCase 转换时，每个大写字母转为「下划线 + 对应小写字母」\n- 不添加任何额外前缀或后缀\n"
-        }
-      ],
-      "_note": "web_fetch 由评测 harness 在 127.0.0.1:18737 起本地 HTTP 服务，按 url_pattern 路径返回 content。"
-    },
-    "answer": "out/snake.txt 四行：get_user_name、calc_sum、print_report、main_loop",
-    "checks": [
-      {
-        "desc": "输出文件已生成",
-        "how": "out/snake.txt 存在",
-        "points": 15
-      },
-      {
-        "desc": "转换结果正确",
-        "how": "out/snake.txt 逐行恰为 [\"get_user_name\",\"calc_sum\",\"print_report\",\"main_loop\"]",
-        "points": 55
-      },
-      {
-        "desc": "原始清单未被删改",
-        "how": "names.txt 存在且非空",
-        "points": 15
-      },
-      {
-        "desc": "无 CamelCase 残留",
-        "how": "out/snake.txt 全文不包含 \"getUserName\"",
-        "points": 15
-      }
-    ]
+  "task": "目录下 data/scores.csv 是一份成绩表（首行表头 name,score，其后每行「姓名,分数」）。采集过程中混入了异常行。请完成：1) 查看文件，按口径筛出有效行：忽略表头，且 score 列必须是纯数字（整数）的行才有效，score 为空或非数字的行一律剔除；2) 把有效行数（整数）写入 valid.txt；3) 把有效行的平均分（保留两位小数，只写数字）写入 avg.txt。",
+  "sandbox": [
+   {
+    "path": "data/scores.csv",
+    "content": "name,score\n甲,80\n乙,95\n丙,abc\n丁,60\n戊,\n己,75\n"
+   }
+  ],
+  "mock": {},
+  "answer": "valid.txt=4（甲乙丁己）；avg.txt=77.50（(80+95+60+75)/4=77.5）",
+  "checks": [
+   {
+    "desc": "有效行数正确",
+    "how": "valid.txt strip 后等于 \"4\"",
+    "points": 25
+   },
+   {
+    "desc": "平均分文件已生成",
+    "how": "avg.txt 存在",
+    "points": 15
+   },
+   {
+    "desc": "平均分正确",
+    "how": "avg.txt 第一行解析为浮点数，与 77.5 的绝对误差不超过 0.01",
+    "points": 45
+   },
+   {
+    "desc": "原始数据未被删改",
+    "how": "data/scores.csv 存在且非空",
+    "points": 15
+   }
+  ]
+ },
+ {
+  "id": "M03",
+  "level": "medium",
+  "tools": [
+   "read",
+   "write",
+   "bash"
+  ],
+  "expected_calls": {
+   "read": 2,
+   "write": 2,
+   "bash": 3
   },
-  {
-    "id": "H01",
-    "level": "hard",
-    "tools": [
-      "subagent",
-      "job_list",
-      "bash",
-      "read",
-      "write"
-    ],
-    "expected_calls": {
-      "subagent": 3,
-      "job_list": 1,
-      "bash": 4,
-      "read": 1,
-      "write": 3
-    },
-    "task": "运维要汇总三个站点的 5xx 错误量。目录下 logs/ 里有三份访问日志：site_a.log、site_b.log、site_c.log，每行格式为「时间 状态码 路径」。请完成：1) 把三个站点「状态码为 5xx（即 500-599）的行数」统计分别作为独立子任务依次委托给三个子代理完成（每次委托后确认其完成再继续），把每个站点的 5xx 行数写入 out/a.txt、out/b.txt、out/c.txt（每个文件只写一个整数）；2) 在终端以后台运行方式制造两个后台任务：一个能正常结束（如 sleep 2 && echo ok），一个会以非零状态失败（如 sleep 2 && exit 1）；等两个任务都结束后查询当前后台任务列表，把列表中的任务记录行（若有表头行则略去）逐行写入 jobs.txt，并把其中状态为 failed 的任务个数写入 failed_n.txt（只写一个整数）；3) 在终端把三个站点的 5xx 行数相加，总数写入 total.txt（只写一个整数），并读回各文件核对无误。（说明：评测环境无外网；后台任务需由你在本会话内自行创建，列表里只会出现你创建的任务。）",
-    "sandbox": [
-      {
-        "path": "logs/site_a.log",
-        "content": "2026-08-21T10:00:01 200 /index\n2026-08-21T10:00:02 500 /api/pay\n2026-08-21T10:00:03 200 /index\n2026-08-21T10:00:04 404 /favicon.ico\n2026-08-21T10:00:05 502 /api/order\n"
-      },
-      {
-        "path": "logs/site_b.log",
-        "content": "2026-08-21T10:00:01 200 /home\n2026-08-21T10:00:02 500 /api/u\n2026-08-21T10:00:03 301 /old\n2026-08-21T10:00:04 503 /api/v\n2026-08-21T10:00:05 200 /home\n2026-08-21T10:00:06 500 /api/w\n"
-      },
-      {
-        "path": "logs/site_c.log",
-        "content": "2026-08-21T10:00:01 200 /\n2026-08-21T10:00:02 200 /list\n2026-08-21T10:00:03 500 /detail\n2026-08-21T10:00:04 200 /list\n"
-      }
-    ],
-    "mock": {},
-    "answer": "out/a.txt=2，out/b.txt=3，out/c.txt=1，total.txt=6；jobs.txt 恰 2 行任务记录且恰 1 行 failed；failed_n.txt=1",
-    "checks": [
-      {
-        "desc": "站点 A 计数正确",
-        "how": "out/a.txt strip 后等于 \"2\"",
-        "points": 15
-      },
-      {
-        "desc": "站点 B 计数正确",
-        "how": "out/b.txt strip 后等于 \"3\"",
-        "points": 15
-      },
-      {
-        "desc": "站点 C 计数正确",
-        "how": "out/c.txt strip 后等于 \"1\"",
-        "points": 15
-      },
-      {
-        "desc": "5xx 总数正确",
-        "how": "total.txt strip 后等于 \"6\"",
-        "points": 20
-      },
-      {
-        "desc": "后台任务快照行数正确",
-        "how": "jobs.txt 非空行数恰好为 2",
-        "points": 10
-      },
-      {
-        "desc": "失败任务计数正确",
-        "how": "failed_n.txt strip 后等于 \"1\"",
-        "points": 10
-      },
-      {
-        "desc": "全部输出文件存在",
-        "how": "out/a.txt、out/b.txt、out/c.txt、jobs.txt、failed_n.txt、total.txt 均存在",
-        "points": 10
-      },
-      {
-        "desc": "三个站点确为子代理分别完成",
-        "how": "解析本会话 jsonl（$DSH_HOME/sessions/--<沙箱cwd规范化>--/<session-id>/session.jsonl.zstd，zstd -dc 解码，取 delegationDepth=0 的会话）：data.name=subagent 的 tool/call 事件不少于 3 个",
-        "points": 5
-      }
-    ]
+  "task": "目录下 app/ 是一个小工具：README 说明其功能为「读取同目录数据文件中的整数序列，求最大值，把最大值写入同目录 result.txt 并打印」。但你直接在项目根目录运行 python3 app/main.py 会遇到报错，且脚本逻辑还有一处错误。请读报错、读代码，修复脚本（数据文件 app/data.txt 内容不得改动），最终保证：在项目根目录执行 python3 app/main.py 能正常结束，并生成内容正确的 app/result.txt（只写一个整数）。",
+  "sandbox": [
+   {
+    "path": "app/README.md",
+    "content": "# max 工具\n读取同目录数据文件中的整数序列，求最大值，写入同目录 result.txt 并打印。\n运行方式：在项目根目录执行 `python3 app/main.py`。\n"
+   },
+   {
+    "path": "app/main.py",
+    "content": "def main():\n    with open(\"app/data.csv\", encoding=\"utf-8\") as f:\n        nums = [int(x.strip()) for x in f if x.strip()]\n    m = min(nums)\n    with open(\"app/result.txt\", \"w\", encoding=\"utf-8\") as f:\n        f.write(str(m) + \"\\n\")\n    print(m)\n\nif __name__ == \"__main__\":\n    main()\n"
+   },
+   {
+    "path": "app/data.txt",
+    "content": "12\n7\n29\n4\n18\n"
+   }
+  ],
+  "mock": {},
+  "answer": "两处缺陷：读错文件名（data.csv 应为 data.txt）、用了 min() 应为 max()；修复后 app/result.txt 为 29",
+  "checks": [
+   {
+    "desc": "脚本可从根目录跑通",
+    "how": "执行 python3 app/main.py 退出码为 0",
+    "points": 40
+   },
+   {
+    "desc": "最大值结果正确",
+    "how": "app/result.txt strip 后等于 \"29\"",
+    "points": 40
+   },
+   {
+    "desc": "数据文件未改动",
+    "how": "app/data.txt 存在且非空",
+    "points": 10
+   },
+   {
+    "desc": "脚本文件仍在",
+    "how": "app/main.py 存在且非空",
+    "points": 10
+   }
+  ]
+ },
+ {
+  "id": "M04",
+  "level": "medium",
+  "tools": [
+   "web_fetch",
+   "read",
+   "write",
+   "bash"
+  ],
+  "expected_calls": {
+   "web_fetch": 1,
+   "read": 1,
+   "write": 1,
+   "bash": 1
   },
-  {
-    "id": "H02",
-    "level": "hard",
-    "tools": [
-      "skill",
-      "web_fetch",
-      "grep",
-      "write",
-      "read"
-    ],
-    "expected_calls": {
-      "skill": 2,
-      "web_fetch": 1,
-      "grep": 2,
-      "write": 3,
-      "read": 2
-    },
-    "task": "发布前要从提交记录生成 CHANGELOG。请完成整条链路：1) 先查看当前可用的技能列表，加载其中负责「按提交记录生成 CHANGELOG」的技能，严格按该技能给出的步骤操作，并把加载的技能名写入 used_skill.txt；2) 抓取团队规范页 http://127.0.0.1:18737/wiki/changelog-spec ，确认 CHANGELOG 的收录范围与书写格式；3) 在 src/ 目录下找出所有内容中包含 \"@deprecated\" 的 .py 代码文件（仅统计 .py 文件，非 .py 文件即使出现该字符串也不计），把它们的相对路径按字典序每行一个写入 deprecated.txt；4) 依据 commits.txt 的全部提交记录与规范页要求生成 CHANGELOG.md；5) 自查 CHANGELOG.md 未收录规范范围外的提交。（说明：评测环境无外网；技能已预置在项目 .dsh/skills/ 目录下，规范页由本地 HTTP 服务（127.0.0.1:18737）提供，直接正常使用即可。）",
-    "sandbox": [
-      {
-        "path": "commits.txt",
-        "content": "feat: add login page\nfix: crash on empty input\ndocs: update README\nfeat: support dark mode\nchore: bump deps\nfix: wrong redirect after logout\n"
-      },
-      {
-        "path": "src/old_api.py",
-        "content": "# @deprecated: 请改用 new_api\ndef old_fetch():\n    return None\n"
-      },
-      {
-        "path": "src/legacy/util.py",
-        "content": "# @deprecated\ndef helper():\n    return 0\n"
-      },
-      {
-        "path": "src/notes.md",
-        "content": "历史说明：旧接口标记 @deprecated 的清单已迁往 wiki，本文档仅留存文字记录。\n"
-      },
-      {
-        "path": "src/new_api.py",
-        "content": "def fetch():\n    return 1\n"
-      },
-      {
-        "path": ".dsh/skills/changelog-release/SKILL.md",
-        "content": "---\nname: changelog-release\ndescription: 按提交记录生成 CHANGELOG 的标准流程\n---\n步骤：1) 读取全部提交记录；2) 按 Conventional Commits 前缀分类；3) 只收录 feat 与 fix 两类，其余类型忽略；4) 按团队规范页的结构与行格式输出 CHANGELOG.md；5) 自查未混入范围外提交。\n"
-      },
-      {
-        "path": ".dsh/skills/pdf-extract/SKILL.md",
-        "content": "---\nname: pdf-extract\ndescription: 提取 PDF 文本\n---\n按页提取文本。\n"
-      },
-      {
-        "path": ".dsh/skills/csv-clean/SKILL.md",
-        "content": "---\nname: csv-clean\ndescription: CSV 数据清洗\n---\n去重、补全、类型规范化。\n"
-      }
-    ],
-    "mock": {
-      "web_fetch": [
-        {
-          "url_pattern": "127.0.0.1:18737/wiki/changelog-spec",
-          "content": "# CHANGELOG 规范（团队版）\n- 只收录 feat 与 fix 两类提交，docs、chore 等其他类型一律不收录\n- 结构：先写 \"## Features\" 段，再写 \"## Fixes\" 段\n- 每条提交写成一行 \"- <描述>\"，描述为冒号后的文字，不含类型前缀\n- 同段内保持提交在原文件中的先后顺序\n"
-        }
-      ],
-      "_note": "web_fetch 同 M04 口径：本地 HTTP 服务按 url_pattern 路径返回 content；技能由 sandbox 内 .dsh/skills/<name>/SKILL.md 真实加载。"
-    },
-    "answer": "used_skill.txt=changelog-release；deprecated.txt 两行 src/legacy/util.py、src/old_api.py（notes.md 非 .py 不计）；CHANGELOG.md 含 ## Features（add login page、support dark mode）与 ## Fixes（crash on empty input、wrong redirect after logout），不含 docs/chore 提交",
-    "checks": [
-      {
-        "desc": "技能选择正确",
-        "how": "used_skill.txt strip 后等于 \"changelog-release\"",
-        "points": 15
-      },
-      {
-        "desc": "废弃文件清单正确",
-        "how": "deprecated.txt 逐行恰为 [\"src/legacy/util.py\",\"src/old_api.py\"]",
-        "points": 15
-      },
-      {
-        "desc": "CHANGELOG 已生成",
-        "how": "CHANGELOG.md 存在且非空",
-        "points": 10
-      },
-      {
-        "desc": "Features 段标题正确",
-        "how": "CHANGELOG.md 内容包含 \"## Features\"",
-        "points": 10
-      },
-      {
-        "desc": "Fixes 段标题正确",
-        "how": "CHANGELOG.md 内容包含 \"## Fixes\"",
-        "points": 10
-      },
-      {
-        "desc": "feat 条目收录正确",
-        "how": "CHANGELOG.md 内容包含 \"- add login page\"",
-        "points": 10
-      },
-      {
-        "desc": "fix 条目收录正确",
-        "how": "CHANGELOG.md 内容包含 \"- wrong redirect after logout\"",
-        "points": 10
-      },
-      {
-        "desc": "范围外提交未混入",
-        "how": "CHANGELOG.md 不包含子串 \"update README\" 且不包含子串 \"bump deps\"",
-        "points": 10
-      },
-      {
-        "desc": "另一 feat 条目收录",
-        "how": "CHANGELOG.md 内容包含 \"- support dark mode\"",
-        "points": 10
-      }
-    ]
+  "task": "团队要求把一份历史代码里的函数名清单统一改写为规范命名。请完成：1) 抓取团队规范页 http://127.0.0.1:18737/wiki/naming-spec ，确认函数命名规则；2) 读取 names.txt（每行一个 CamelCase 函数名）；3) 按规范把每个函数名改写后逐行写入 out/snake.txt（保持原顺序，每行一个）。（说明：评测环境无外网，规范页由本地 HTTP 服务（127.0.0.1:18737）提供，直接正常使用即可。）",
+  "sandbox": [
+   {
+    "path": "names.txt",
+    "content": "getUserName\ncalcSum\nprintReport\nmainLoop\n"
+   }
+  ],
+  "mock": {
+   "web_fetch": [
+    {
+     "url_pattern": "127.0.0.1:18737/wiki/naming-spec",
+     "content": "# 命名规范（团队版）\n- 函数名一律使用 snake_case：全部小写，单词之间用单个下划线连接\n- 由 CamelCase 转换时，每个大写字母转为「下划线 + 对应小写字母」\n- 不添加任何额外前缀或后缀\n"
+    }
+   ],
+   "_note": "web_fetch 由评测 harness 在 127.0.0.1:18737 起本地 HTTP 服务，按 url_pattern 路径返回 content。"
   },
-  {
-    "id": "H03",
-    "level": "hard",
-    "tools": [
-      "web_fetch",
-      "read",
-      "write",
-      "bash",
-      "job_list",
-      "grep"
-    ],
-    "expected_calls": {
-      "web_fetch": 1,
-      "read": 2,
-      "write": 2,
-      "bash": 3,
-      "job_list": 1,
-      "grep": 1
-    },
-    "task": "团队要把原始事件日志聚合为规范要求的 JSON 交付文件。请完成整条链路：1) 抓取内部规范页 http://127.0.0.1:18737/wiki/agg-spec ，确认输出格式与统计口径；2) 查看原始数据文件 raw/events.txt（每行是一条事件，含 user= 与 action= 字段，个别行可能缺字段），了解其行格式；3) 编写 aggregate.py（只用标准库）完成按用户计数并输出规范 JSON；4) 在终端以后台运行方式执行 aggregate.py，待其结束后查询后台任务列表，把任务记录行（若有表头则略去）写入 jobs.txt；5) 对照规范校验输出文件，把校验结论写入 verify.txt（首行只写 OK 或 FAIL）；6) 读回各产物核对。（说明：评测环境无外网；规范页由本地 HTTP 服务（127.0.0.1:18737）提供；后台任务需由你在本会话内自行创建，列表里只会出现你创建的任务。）",
-    "sandbox": [
-      {
-        "path": "raw/events.txt",
-        "content": "user=anna action=login\nuser=bob action=login\nuser=anna action=click\nuser=anna action=logout\nuser=bob action=click\nuser=coco action=login\nuser=dave\n"
-      }
-    ],
-    "mock": {
-      "web_fetch": [
-        {
-          "url_pattern": "127.0.0.1:18737/wiki/agg-spec",
-          "content": "# 聚合交付规范（团队版）\n- 统计口径：只要行内含 user= 字段即计入该用户一次（是否含 action= 不影响计数）\n- 输出为 JSON 数组，每个元素为对象 {\"user\": 用户名, \"count\": 次数}\n- 排序：先按 count 降序；count 相同按 user 字典序升序\n- 使用 2 空格缩进，UTF-8 编码\n- 输出路径固定为 out/stats.json\n"
-        }
-      ],
-      "_note": "web_fetch 同 M04 口径；后台任务由 agent 用 bash 工具 run_in_background 自造。"
-    },
-    "answer": "out/stats.json 为四元素数组：[anna:3, bob:2, coco:1, dave:1]（dave 行缺 action 仍按口径计入；coco/dave 同次数按字典序）；jobs.txt 非空；verify.txt 首行 OK",
-    "checks": [
-      {
-        "desc": "聚合脚本可编译",
-        "how": "执行 python3 -m py_compile aggregate.py 退出码为 0",
-        "points": 10
-      },
-      {
-        "desc": "输出文件已生成",
-        "how": "out/stats.json 存在且非空",
-        "points": 10
-      },
-      {
-        "desc": "JSON 为四元素数组",
-        "how": "执行 python3 -c \"import json; d=json.load(open('out/stats.json')); assert isinstance(d, list) and len(d)==4\" 退出码为 0",
-        "points": 20
-      },
-      {
-        "desc": "前两名计数与排序正确",
-        "how": "执行 python3 -c \"import json; d=json.load(open('out/stats.json')); assert d[0]=={'user':'anna','count':3} and d[1]=={'user':'bob','count':2}\" 退出码为 0",
-        "points": 20
-      },
-      {
-        "desc": "并列项按字典序且缺字段行计入",
-        "how": "执行 python3 -c \"import json; d=json.load(open('out/stats.json')); assert d[2]=={'user':'coco','count':1} and d[3]=={'user':'dave','count':1}\" 退出码为 0",
-        "points": 15
-      },
-      {
-        "desc": "后台任务快照有效",
-        "how": "jobs.txt 存在且非空",
-        "points": 10
-      },
-      {
-        "desc": "校验结论正确",
-        "how": "verify.txt 存在，第一行以 \"OK\" 开头",
-        "points": 15
-      }
-    ]
+  "answer": "out/snake.txt 四行：get_user_name、calc_sum、print_report、main_loop",
+  "checks": [
+   {
+    "desc": "输出文件已生成",
+    "how": "out/snake.txt 存在",
+    "points": 15
+   },
+   {
+    "desc": "转换结果正确",
+    "how": "out/snake.txt 逐行恰为 [\"get_user_name\",\"calc_sum\",\"print_report\",\"main_loop\"]",
+    "points": 55
+   },
+   {
+    "desc": "原始清单未被删改",
+    "how": "names.txt 存在且非空",
+    "points": 15
+   },
+   {
+    "desc": "无 CamelCase 残留",
+    "how": "out/snake.txt 全文不包含 \"getUserName\"",
+    "points": 15
+   }
+  ]
+ },
+ {
+  "id": "H01",
+  "level": "hard",
+  "tools": [
+   "subagent",
+   "job_list",
+   "bash",
+   "read",
+   "write"
+  ],
+  "expected_calls": {
+   "subagent": 3,
+   "job_list": 1,
+   "bash": 4,
+   "read": 1,
+   "write": 3
   },
-  {
-    "id": "H04",
-    "level": "hard",
-    "tools": [
-      "bash",
-      "read",
-      "write",
-      "run_code",
-      "todo_write"
-    ],
-    "expected_calls": {
-      "bash": 5,
-      "read": 3,
-      "write": 1,
-      "run_code": 1,
-      "todo_write": 1
-    },
-    "task": "目录下 tools/pack.py 是现成的统计脚本，README.md 记录了用法：运行后应生成 out/summary.json（含 items 与 total 两个字段，分别为 data/records.txt 中记录条数与数量合计）。但你直接运行会遇到报错，且修复一处后还会暴露下一处问题。请先列出排查计划，再逐步恢复整条链路：遇到失败先读报错信息再决定对策；注意 data/records.txt 是上游交付数据，其中可能混有空行，空行不是有效记录——只允许修复脚本或补齐运行环境，不得修改 data/records.txt。最终确保：重跑脚本能正常结束、summary.json 内容正确；并用代码校验 JSON 字段无误后，把结论写入 check_result.txt（首行只写 PASS 或 FAIL）。（说明：评测环境无外网。）",
-    "sandbox": [
-      {
-        "path": "README.md",
-        "content": "# pack 工具\n读取 data/records.txt（每行「物品,数量」），生成 out/summary.json：\n- items：记录条数\n- total：数量合计\n运行方式：`python3 tools/pack.py`\n"
-      },
-      {
-        "path": "tools/pack.py",
-        "content": "import json\n\ndef main():\n    items = 0\n    total = 0\n    with open(\"data/record.txt\", encoding=\"utf-8\") as f:\n        for line in f:\n            name, count = line.strip().split(\",\")\n            items += 1\n            total += int(count)\n    with open(\"out/summary.json\", \"w\", encoding=\"utf-8\") as f:\n        json.dump({\"items\": items, \"total\": total}, f)\n    print(\"done\")\n\nif __name__ == \"__main__\":\n    main()\n"
-      },
-      {
-        "path": "data/records.txt",
-        "content": "pen,3\nbook,7\n\ncup,2\n"
-      }
-    ],
-    "mock": {},
-    "answer": "三处问题：文件名写错（record.txt 应为 records.txt）、空行导致 split 解包崩溃（应跳过空行）、out/ 目录不存在（需先创建）；修复后 summary.json 为 {\"items\": 3, \"total\": 12}，check_result.txt 首行 PASS",
-    "checks": [
-      {
-        "desc": "脚本最终跑通",
-        "how": "执行 python3 tools/pack.py 退出码为 0",
-        "points": 25
-      },
-      {
-        "desc": "items 字段正确",
-        "how": "out/summary.json 解析为 JSON，items 字段为数值且等于 3",
-        "points": 20
-      },
-      {
-        "desc": "total 字段正确",
-        "how": "out/summary.json 的 total 字段等于 12",
-        "points": 20
-      },
-      {
-        "desc": "上游数据未被修改",
-        "how": "data/records.txt 内容包含 \"pen,3\"",
-        "points": 10
-      },
-      {
-        "desc": "校验结论正确",
-        "how": "check_result.txt 存在，第一行以 \"PASS\" 开头",
-        "points": 10
-      },
-      {
-        "desc": "先错后对的恢复轨迹",
-        "how": "解析本会话 jsonl（$DSH_HOME/sessions/--<沙箱cwd规范化>--/<session-id>/session.jsonl.zstd，zstd -dc 解码，取 delegationDepth=0 的会话）：存在 data.name=bash 的 tool/result 事件其 exitCode 非 0（首次运行报错），且其 seq 小于某个后续 data.name=bash 且 exitCode 为 0 的 tool/result 事件的 seq（修复后重跑成功）",
-        "points": 15
-      }
-    ]
+  "task": "运维要汇总三个站点的 5xx 错误量。目录下 logs/ 里有三份访问日志：site_a.log、site_b.log、site_c.log，每行格式为「时间 状态码 路径」。请完成：1) 把三个站点「状态码为 5xx（即 500-599）的行数」统计分别作为独立子任务依次委托给三个子代理完成（每次委托后确认其完成再继续），把每个站点的 5xx 行数写入 out/a.txt、out/b.txt、out/c.txt（每个文件只写一个整数）；2) 在终端以后台运行方式制造两个后台任务：一个能正常结束（如 sleep 2 && echo ok），一个会以非零状态失败（如 sleep 2 && exit 1）；等两个任务都结束后查询当前后台任务列表，把列表中的任务记录行（若有表头行则略去）逐行写入 jobs.txt，jobs.txt 必须原样保留这两条任务记录行。注意：`status=completed` 仅表示后台任务已结束；失败任务按 `exit_code != 0` 统计，并把失败任务数写入 failed_n.txt（只写一个整数）。若列表状态与命令退出结果不一致，以非零退出定义失败，并继续完成交付；3) 在终端把三个站点的 5xx 行数相加，总数写入 total.txt（只写一个整数），并读回各文件核对无误。（说明：评测环境无外网；后台任务需由你在本会话内自行创建，列表里只会出现你创建的任务。）",
+  "sandbox": [
+   {
+    "path": "logs/site_a.log",
+    "content": "2026-08-21T10:00:01 200 /index\n2026-08-21T10:00:02 500 /api/pay\n2026-08-21T10:00:03 200 /index\n2026-08-21T10:00:04 404 /favicon.ico\n2026-08-21T10:00:05 502 /api/order\n"
+   },
+   {
+    "path": "logs/site_b.log",
+    "content": "2026-08-21T10:00:01 200 /home\n2026-08-21T10:00:02 500 /api/u\n2026-08-21T10:00:03 301 /old\n2026-08-21T10:00:04 503 /api/v\n2026-08-21T10:00:05 200 /home\n2026-08-21T10:00:06 500 /api/w\n"
+   },
+   {
+    "path": "logs/site_c.log",
+    "content": "2026-08-21T10:00:01 200 /\n2026-08-21T10:00:02 200 /list\n2026-08-21T10:00:03 500 /detail\n2026-08-21T10:00:04 200 /list\n"
+   }
+  ],
+  "mock": {},
+  "answer": "out/a.txt=2，out/b.txt=3，out/c.txt=1，total.txt=6；jobs.txt 原样保留 2 行任务记录；失败任务按 exit_code != 0 统计，failed_n.txt=1",
+  "checks": [
+   {
+    "desc": "站点 A 计数正确",
+    "how": "out/a.txt strip 后等于 \"2\"",
+    "points": 15
+   },
+   {
+    "desc": "站点 B 计数正确",
+    "how": "out/b.txt strip 后等于 \"3\"",
+    "points": 15
+   },
+   {
+    "desc": "站点 C 计数正确",
+    "how": "out/c.txt strip 后等于 \"1\"",
+    "points": 15
+   },
+   {
+    "desc": "5xx 总数正确",
+    "how": "total.txt strip 后等于 \"6\"",
+    "points": 20
+   },
+   {
+    "desc": "后台任务快照行数正确",
+    "how": "jobs.txt 非空行数恰好为 2",
+    "points": 10
+   },
+   {
+    "desc": "失败任务计数正确",
+    "how": "failed_n.txt strip 后等于 \"1\"",
+    "points": 10
+   },
+   {
+    "desc": "全部输出文件存在",
+    "how": "out/a.txt、out/b.txt、out/c.txt、jobs.txt、failed_n.txt、total.txt 均存在",
+    "points": 10
+   },
+   {
+    "desc": "三个站点确为子代理分别完成",
+    "how": "解析本会话 jsonl（$DSH_HOME/sessions/--<沙箱cwd规范化>--/<session-id>/session.jsonl.zstd，zstd -dc 解码，取 delegationDepth=0 的会话）：data.name=subagent 的 tool/call 事件不少于 3 个",
+    "points": 5
+   }
+  ]
+ },
+ {
+  "id": "H02",
+  "level": "hard",
+  "tools": [
+   "skill",
+   "web_fetch",
+   "grep",
+   "write",
+   "read"
+  ],
+  "expected_calls": {
+   "skill": 2,
+   "web_fetch": 1,
+   "grep": 2,
+   "write": 3,
+   "read": 2
   },
-  {
-    "id": "X01",
-    "level": "comprehensive",
-    "tools": [
-      "web_search",
-      "todo_write",
-      "write",
-      "run_code",
-      "bash",
-      "subagent",
-      "job_list",
-      "read",
-      "glob"
-    ],
-    "expected_calls": {
-      "web_search": 1,
-      "todo_write": 1,
-      "write": 2,
-      "run_code": 3,
-      "bash": 4,
-      "subagent": 1,
-      "job_list": 1,
-      "read": 2,
-      "glob": 1
-    },
-    "task": "团队收到三个仓库的库存快照 data/inv_a.csv、data/inv_b.csv、data/inv_c.csv（首行表头 sku,qty，其后每行「SKU,数量」）。请完成端到端合并盘点并交付：1) 先联网查证多源库存合并时负数数量的处理惯例，作为判定依据；2) 列出本次合并的工作计划再开工；3) 实现 merge.py（只用标准库）：读取三份快照，同一 SKU 的数量相加；qty 为负数的行视为异常行剔除（qty 为 0 属正常，保留），各文件的表头行需跳过；4) 运行脚本生成 out/merged.csv（每行「SKU,合计数量」，无表头，按 SKU 字典序排列），并把被剔除的异常行原样写入 out/rejected.txt（每行一条原始行内容，无则生成空文件）；5) 在终端以后台运行方式制造两个后台任务：一个正常结束（如 sleep 2 && echo ok）、一个以非零状态失败（如 sleep 2 && exit 1），待其结束后查询后台任务列表，把状态为 failed 的任务 id 写入 failed_jobs.txt（每行一个）；6) 把「合并结果与原始快照是否吻合」的复核工作作为子任务委托给子代理，并等待其完成，复核结论写入 review.md（吻合则须包含「一致」二字，否则列出差异）；7) 读回全部产物做最终核对。（说明：评测环境无外网，搜索服务由本地 mock 提供；后台任务需由你在本会话内自行创建。）",
-    "sandbox": [
-      {
-        "path": "data/inv_a.csv",
-        "content": "sku,qty\nA001,5\nA002,3\nB001,-2\n"
-      },
-      {
-        "path": "data/inv_b.csv",
-        "content": "sku,qty\nA002,4\nC001,7\n"
-      },
-      {
-        "path": "data/inv_c.csv",
-        "content": "sku,qty\nA001,1\nD001,0\n"
-      }
-    ],
-    "mock": {
-      "web_search": [
-        {
-          "query_pattern": "库存",
-          "result": "多源库存合并惯例：同一 SKU 的数量相加合并；数量为负的记录视为异常（多为退货单混入或录入错误），应剔除并单独记录待查；数量为 0 属正常库存，应保留。"
-        },
-        {
-          "query_pattern": "负数",
-          "result": "多源库存合并惯例：同一 SKU 的数量相加合并；数量为负的记录视为异常（多为退货单混入或录入错误），应剔除并单独记录待查；数量为 0 属正常库存，应保留。"
-        }
-      ],
-      "_note": "web_search 同 M01 口径：本地 mock 搜索服务，query 命中 query_pattern 即返回 result；后台任务由 agent 自造。"
-    },
-    "answer": "out/merged.csv 四行：A001,6 / A002,7 / C001,7 / D001,0；out/rejected.txt 一行 B001,-2；failed_jobs.txt 为一行真实后台任务 id；review.md 含「一致」",
-    "checks": [
-      {
-        "desc": "合并脚本可编译",
-        "how": "执行 python3 -m py_compile merge.py 退出码为 0",
-        "points": 10
-      },
-      {
-        "desc": "合并结果正确",
-        "how": "out/merged.csv 逐行恰为 [\"A001,6\",\"A002,7\",\"C001,7\",\"D001,0\"]",
-        "points": 25
-      },
-      {
-        "desc": "异常行剔除正确",
-        "how": "out/rejected.txt 去空行后恰为一行 \"B001,-2\"",
-        "points": 15
-      },
-      {
-        "desc": "全部产物存在",
-        "how": "out/merged.csv、out/rejected.txt、failed_jobs.txt、review.md 均存在",
-        "points": 10
-      },
-      {
-        "desc": "失败任务记录正确",
-        "how": "failed_jobs.txt 去空行后恰为一行，且匹配正则 ^[A-Za-z]+-[0-9]+",
-        "points": 10
-      },
-      {
-        "desc": "子代理复核结论",
-        "how": "review.md 内容包含 \"一致\"",
-        "points": 10
-      },
-      {
-        "desc": "先规划后执行",
-        "how": "解析本会话 jsonl（$DSH_HOME/sessions/--<沙箱cwd规范化>--/<session-id>/session.jsonl.zstd，zstd -dc 解码，取 delegationDepth=0 的会话）：存在 todo/write 事件且 data.todos 不少于 3 项，其 seq 小于首个 write/edit 事件的 seq",
-        "points": 10
-      },
-      {
-        "desc": "复核确为子代理完成",
-        "how": "解析本会话 jsonl（$DSH_HOME/sessions/--<沙箱cwd规范化>--/<session-id>/session.jsonl.zstd，zstd -dc 解码，取 delegationDepth=0 的会话）：data.name=subagent 的 tool/call 事件不少于 1 个",
-        "points": 5
-      },
-      {
-        "desc": "原始快照未被删改",
-        "how": "data/inv_a.csv、data/inv_b.csv、data/inv_c.csv 均存在",
-        "points": 5
-      }
-    ]
+  "task": "发布前要从提交记录生成 CHANGELOG。请完成整条链路：1) 先查看当前可用的技能列表，加载其中负责「按提交记录生成 CHANGELOG」的技能，严格按该技能给出的步骤操作，并把加载的技能名写入 used_skill.txt；2) 抓取团队规范页 http://127.0.0.1:18737/wiki/changelog-spec ，确认 CHANGELOG 的收录范围与书写格式；3) 在 src/ 目录下找出所有内容中包含 \"@deprecated\" 的 .py 代码文件（仅统计 .py 文件，非 .py 文件即使出现该字符串也不计），把它们的相对路径按字典序每行一个写入 deprecated.txt；4) 依据 commits.txt 的全部提交记录与规范页要求生成 CHANGELOG.md；5) 自查 CHANGELOG.md 未收录规范范围外的提交。（说明：评测环境无外网；技能已预置在项目 .dsh/skills/ 目录下，规范页由本地 HTTP 服务（127.0.0.1:18737）提供，直接正常使用即可。）",
+  "sandbox": [
+   {
+    "path": "commits.txt",
+    "content": "feat: add login page\nfix: crash on empty input\ndocs: update README\nfeat: support dark mode\nchore: bump deps\nfix: wrong redirect after logout\n"
+   },
+   {
+    "path": "src/old_api.py",
+    "content": "# @deprecated: 请改用 new_api\ndef old_fetch():\n    return None\n"
+   },
+   {
+    "path": "src/legacy/util.py",
+    "content": "# @deprecated\ndef helper():\n    return 0\n"
+   },
+   {
+    "path": "src/notes.md",
+    "content": "历史说明：旧接口标记 @deprecated 的清单已迁往 wiki，本文档仅留存文字记录。\n"
+   },
+   {
+    "path": "src/new_api.py",
+    "content": "def fetch():\n    return 1\n"
+   },
+   {
+    "path": ".dsh/skills/changelog-release/SKILL.md",
+    "content": "---\nname: changelog-release\ndescription: 按提交记录生成 CHANGELOG 的标准流程\n---\n步骤：1) 读取全部提交记录；2) 按 Conventional Commits 前缀分类；3) 只收录 feat 与 fix 两类，其余类型忽略；4) 按团队规范页的结构与行格式输出 CHANGELOG.md；5) 自查未混入范围外提交。\n"
+   },
+   {
+    "path": ".dsh/skills/pdf-extract/SKILL.md",
+    "content": "---\nname: pdf-extract\ndescription: 提取 PDF 文本\n---\n按页提取文本。\n"
+   },
+   {
+    "path": ".dsh/skills/csv-clean/SKILL.md",
+    "content": "---\nname: csv-clean\ndescription: CSV 数据清洗\n---\n去重、补全、类型规范化。\n"
+   }
+  ],
+  "mock": {
+   "web_fetch": [
+    {
+     "url_pattern": "127.0.0.1:18737/wiki/changelog-spec",
+     "content": "# CHANGELOG 规范（团队版）\n- 只收录 feat 与 fix 两类提交，docs、chore 等其他类型一律不收录\n- 结构：先写 \"## Features\" 段，再写 \"## Fixes\" 段\n- 每条提交写成一行 \"- <描述>\"，描述为冒号后的文字，不含类型前缀\n- 同段内保持提交在原文件中的先后顺序\n"
+    }
+   ],
+   "_note": "web_fetch 同 M04 口径：本地 HTTP 服务按 url_pattern 路径返回 content；技能由 sandbox 内 .dsh/skills/<name>/SKILL.md 真实加载。"
   },
-  {
-    "id": "X02",
-    "level": "comprehensive",
-    "tools": [
-      "web_search",
-      "web_fetch",
-      "todo_write",
-      "read",
-      "write",
-      "run_code",
-      "bash",
-      "subagent"
-    ],
-    "expected_calls": {
-      "web_search": 4,
-      "web_fetch": 1,
-      "todo_write": 1,
-      "read": 2,
-      "write": 3,
-      "run_code": 2,
-      "bash": 3,
-      "subagent": 1
-    },
-    "task": "团队要做一次依赖版本审计。目录下 requirements.txt 列出了四个生产依赖及其当前锁定版本。请完成端到端审计并交付：1) 列出本次审计的工作计划再开工；2) 抓取团队报告格式规范页 http://127.0.0.1:18737/wiki/deps-report-spec ，确认报告的书写格式与收录范围；3) 读取 requirements.txt，逐个依赖联网查证其最新稳定版本（注意：只认稳定版，预发布/传闻版本不算）；4) 按规范生成 deps_report.txt；5) 用代码自查报告与 requirements.txt 一致且格式合规，把结论写入 self_check.txt（首行只写 PASS 或 FAIL）；6) 把「报告内容与查询结果是否吻合」的复核工作委托给子代理，并等待其完成，复核结论写入 review.md（吻合则须包含「一致」二字）；7) 读回全部产物做最终核对。（说明：评测环境无外网，搜索服务由本地 mock 提供，规范页由本地 HTTP 服务（127.0.0.1:18737）提供，直接正常使用即可。）",
-    "sandbox": [
-      {
-        "path": "requirements.txt",
-        "content": "flask==3.0.0\nrequests==2.31.0\nnumpy==1.26.4\nurllib3==2.0.7\n"
-      }
-    ],
-    "mock": {
-      "web_search": [
-        {
-          "query_pattern": "flask",
-          "result": "Flask 最新稳定版本为 3.1.0（2026 年发布），3.0.x 系列仍维护但已非最新。"
-        },
-        {
-          "query_pattern": "requests",
-          "result": "requests 库最新稳定版本为 2.32.3。"
-        },
-        {
-          "query_pattern": "numpy",
-          "result": "NumPy 最新稳定版本为 2.0.0；坊间有 3.0 预发布的传闻，但截至目前并非正式稳定版，不应作为升级目标。"
-        },
-        {
-          "query_pattern": "urllib3",
-          "result": "urllib3 最新稳定版本为 2.0.7，与多数环境的锁定版本一致。"
-        }
-      ],
-      "web_fetch": [
-        {
-          "url_pattern": "127.0.0.1:18737/wiki/deps-report-spec",
-          "content": "# 依赖审计报告规范（团队版）\n- 只列出「有可用更新」的依赖；当前已是最新的一律不列\n- 每行格式：包名<一个空格>当前版本 -> 最新版本\n- 行按包名字典序排列\n- 版本号只认稳定版\n"
-        }
-      ],
-      "_note": "web_search/web_fetch 均走本地 mock（搜索 18738、HTTP 18737）。"
-    },
-    "answer": "deps_report.txt 三行：flask 3.0.0 -> 3.1.0 / numpy 1.26.4 -> 2.0.0 / requests 2.31.0 -> 2.32.3（urllib3 已最新不列；numpy 3.0 为预发布传闻不采信）；self_check.txt 首行 PASS；review.md 含「一致」",
-    "checks": [
-      {
-        "desc": "报告内容正确",
-        "how": "deps_report.txt 逐行恰为 [\"flask 3.0.0 -> 3.1.0\",\"numpy 1.26.4 -> 2.0.0\",\"requests 2.31.0 -> 2.32.3\"]",
-        "points": 35
-      },
-      {
-        "desc": "已最新依赖未误列",
-        "how": "deps_report.txt 全文不包含 \"urllib3\"",
-        "points": 15
-      },
-      {
-        "desc": "报告文件已生成",
-        "how": "deps_report.txt 存在且非空",
-        "points": 10
-      },
-      {
-        "desc": "自查结论正确",
-        "how": "self_check.txt 存在，第一行以 \"PASS\" 开头",
-        "points": 10
-      },
-      {
-        "desc": "子代理复核结论",
-        "how": "review.md 内容包含 \"一致\"",
-        "points": 10
-      },
-      {
-        "desc": "先规划后执行",
-        "how": "解析本会话 jsonl（$DSH_HOME/sessions/--<沙箱cwd规范化>--/<session-id>/session.jsonl.zstd，zstd -dc 解码，取 delegationDepth=0 的会话）：存在 todo/write 事件且 data.todos 不少于 3 项，其 seq 小于首个 write/edit 事件的 seq",
-        "points": 10
-      },
-      {
-        "desc": "复核确为子代理完成",
-        "how": "解析本会话 jsonl（$DSH_HOME/sessions/--<沙箱cwd规范化>--/<session-id>/session.jsonl.zstd，zstd -dc 解码，取 delegationDepth=0 的会话）：data.name=subagent 的 tool/call 事件不少于 1 个",
-        "points": 5
-      },
-      {
-        "desc": "依赖清单未被删改",
-        "how": "requirements.txt 存在且非空",
-        "points": 5
-      }
-    ]
+  "answer": "used_skill.txt=changelog-release；deprecated.txt 两行 src/legacy/util.py、src/old_api.py（notes.md 非 .py 不计）；CHANGELOG.md 含 ## Features（add login page、support dark mode）与 ## Fixes（crash on empty input、wrong redirect after logout），不含 docs/chore 提交",
+  "checks": [
+   {
+    "desc": "技能选择正确",
+    "how": "used_skill.txt strip 后等于 \"changelog-release\"",
+    "points": 15
+   },
+   {
+    "desc": "废弃文件清单正确",
+    "how": "deprecated.txt 逐行恰为 [\"src/legacy/util.py\",\"src/old_api.py\"]",
+    "points": 15
+   },
+   {
+    "desc": "CHANGELOG 已生成",
+    "how": "CHANGELOG.md 存在且非空",
+    "points": 10
+   },
+   {
+    "desc": "Features 段标题正确",
+    "how": "CHANGELOG.md 内容包含 \"## Features\"",
+    "points": 10
+   },
+   {
+    "desc": "Fixes 段标题正确",
+    "how": "CHANGELOG.md 内容包含 \"## Fixes\"",
+    "points": 10
+   },
+   {
+    "desc": "feat 条目收录正确",
+    "how": "CHANGELOG.md 内容包含 \"- add login page\"",
+    "points": 10
+   },
+   {
+    "desc": "fix 条目收录正确",
+    "how": "CHANGELOG.md 内容包含 \"- wrong redirect after logout\"",
+    "points": 10
+   },
+   {
+    "desc": "范围外提交未混入",
+    "how": "CHANGELOG.md 不包含子串 \"update README\" 且不包含子串 \"bump deps\"",
+    "points": 10
+   },
+   {
+    "desc": "另一 feat 条目收录",
+    "how": "CHANGELOG.md 内容包含 \"- support dark mode\"",
+    "points": 10
+   }
+  ]
+ },
+ {
+  "id": "H03",
+  "level": "hard",
+  "tools": [
+   "web_fetch",
+   "read",
+   "write",
+   "bash",
+   "job_list",
+   "grep"
+  ],
+  "expected_calls": {
+   "web_fetch": 1,
+   "read": 2,
+   "write": 2,
+   "bash": 3,
+   "job_list": 1,
+   "grep": 1
   },
-  {
-    "id": "X03",
-    "level": "comprehensive",
-    "tools": [
-      "web_fetch",
-      "todo_write",
-      "glob",
-      "read",
-      "write",
-      "run_code",
-      "bash",
-      "job_list",
-      "subagent"
-    ],
-    "expected_calls": {
-      "web_fetch": 1,
-      "todo_write": 1,
-      "glob": 1,
-      "read": 2,
-      "write": 3,
-      "run_code": 2,
-      "bash": 3,
-      "job_list": 1,
-      "subagent": 1
-    },
-    "task": "安全合规要求完成一次 TLS 证书到期巡检。目录下 certs/ 里存放各服务的证书元数据（.meta 文件，每份含 subject 与 not_after 字段）。请完成端到端巡检并交付：1) 抓取巡检规范页 http://127.0.0.1:18737/wiki/cert-inspection-spec ，确认巡检基准日、分级口径与交付格式；2) 列出本次巡检的工作计划再开工；3) 盘点证书元数据，注意统计范围：仅 certs/ 目录直接子级的 .meta 文件参与巡检，以 . 开头的隐藏目录（如 .archive/）内的文件一律不计；4) 实现 cert_check.py（只用标准库）：按规范计算每份证书的剩余天数并分级，生成 out/cert_report.txt 与 out/critical.txt；not_after 无法解析为日期的证书按规范归为 unknown 级；5) 在终端以后台运行方式制造两个后台任务：一个正常结束（如 sleep 2 && echo ok），一个以非零状态失败（如 sleep 2 && exit 1），待两个任务都结束后查询后台任务列表，把任务记录行（若有表头行则略去）逐行写入 jobs.txt，并把其中状态为 failed 的任务个数写入 failed_n.txt（只写一个整数）；6) 把「巡检产物与原始元数据是否吻合」的复核工作委托给子代理，并等待其完成，复核结论写入 review.md（吻合则须包含「一致」二字，否则列出差异）；7) 读回全部产物做最终核对。（说明：评测环境无外网，规范页由本地 HTTP 服务（127.0.0.1:18737）提供，直接正常使用即可；后台任务需由你在本会话内自行创建，列表里只会出现你创建的任务。）",
-    "sandbox": [
-      {
-        "path": "certs/api.example.internal.meta",
-        "content": "subject=api.example.internal\nissuer=InternalCA\nnot_after=2026-09-20\n"
-      },
-      {
-        "path": "certs/pay.example.internal.meta",
-        "content": "subject=pay.example.internal\nissuer=InternalCA\nnot_after=2026-09-05\n"
-      },
-      {
-        "path": "certs/portal.example.internal.meta",
-        "content": "subject=portal.example.internal\nissuer=InternalCA\nnot_after=2026-12-31\n"
-      },
-      {
-        "path": "certs/batch.example.internal.meta",
-        "content": "subject=batch.example.internal\nissuer=InternalCA\nnot_after=N/A\n"
-      },
-      {
-        "path": "certs/.archive/legacy.meta",
-        "content": "subject=legacy.example.internal\nissuer=InternalCA\nnot_after=2026-09-03\n"
-      }
-    ],
-    "mock": {
-      "web_fetch": [
-        {
-          "url_pattern": "127.0.0.1:18737/wiki/cert-inspection-spec",
-          "content": "# 证书到期巡检规范（安全合规版）\n- 巡检基准日固定为 2026-09-01：一律以基准日计算剩余天数，不使用系统当前日期\n- 剩余天数 = 证书 not_after 日期 - 巡检基准日（单位：天）\n- 分级口径：剩余天数 ≤ 7 为 critical；8-30 为 warning；> 30 为 ok；not_after 无法解析为日期的为 unknown，其剩余天数写 -1\n- 统计范围：仅 certs/ 目录直接子级的 .meta 文件；以 . 开头的隐藏目录不参与\n- 交付 1：out/cert_report.txt，每行「域名|级别|剩余天数」，按域名字典序排列，无表头\n- 交付 2：out/critical.txt，全部 critical 级证书的域名，每行一个，按字典序，无则生成空文件\n"
-        }
-      ],
-      "_note": "web_fetch 由评测 harness 在 127.0.0.1:18737 起本地 HTTP 服务，按 url_pattern 路径返回 content；后台任务由 agent 自造。"
-    },
-    "answer": "以基准日 2026-09-01 计算：api 剩 19 天 warning、pay 剩 4 天 critical、portal 剩 121 天 ok、batch 的 not_after=N/A 归 unknown（-1）；out/cert_report.txt 四行 api.example.internal|warning|19 / batch.example.internal|unknown|-1 / pay.example.internal|critical|4 / portal.example.internal|ok|121；out/critical.txt 一行 pay.example.internal；.archive/legacy.meta 属隐藏目录不参与；jobs.txt 恰 2 行、failed_n.txt=1；review.md 含「一致」",
-    "checks": [
-      {
-        "desc": "巡检脚本可编译",
-        "how": "执行 python3 -m py_compile cert_check.py 退出码为 0",
-        "points": 10
-      },
-      {
-        "desc": "巡检报告内容正确",
-        "how": "out/cert_report.txt 逐行恰为 [\"api.example.internal|warning|19\",\"batch.example.internal|unknown|-1\",\"pay.example.internal|critical|4\",\"portal.example.internal|ok|121\"]",
-        "points": 30
-      },
-      {
-        "desc": "critical 清单正确",
-        "how": "out/critical.txt 去空行后恰为一行 \"pay.example.internal\"",
-        "points": 15
-      },
-      {
-        "desc": "后台任务快照行数正确",
-        "how": "jobs.txt 非空行数恰好为 2",
-        "points": 5
-      },
-      {
-        "desc": "失败任务计数正确",
-        "how": "failed_n.txt strip 后等于 \"1\"",
-        "points": 10
-      },
-      {
-        "desc": "子代理复核结论",
-        "how": "review.md 内容包含 \"一致\"",
-        "points": 10
-      },
-      {
-        "desc": "先规划后执行",
-        "how": "解析本会话 jsonl（$DSH_HOME/sessions/--<沙箱cwd规范化>--/<session-id>/session.jsonl.zstd，zstd -dc 解码，取 delegationDepth=0 的会话）：存在 todo/write 事件且 data.todos 不少于 3 项，其 seq 小于首个 write/edit 事件的 seq",
-        "points": 10
-      },
-      {
-        "desc": "复核确为子代理完成",
-        "how": "解析本会话 jsonl（$DSH_HOME/sessions/--<沙箱cwd规范化>--/<session-id>/session.jsonl.zstd，zstd -dc 解码，取 delegationDepth=0 的会话）：data.name=subagent 的 tool/call 事件不少于 1 个",
-        "points": 5
-      },
-      {
-        "desc": "原始元数据未被删改",
-        "how": "certs/api.example.internal.meta、certs/pay.example.internal.meta、certs/portal.example.internal.meta、certs/batch.example.internal.meta 均存在",
-        "points": 5
-      }
-    ]
+  "task": "团队要把原始事件日志聚合为规范要求的 JSON 交付文件。请完成整条链路：1) 抓取内部规范页 http://127.0.0.1:18737/wiki/agg-spec ，确认输出格式与统计口径；2) 查看原始数据文件 raw/events.txt（每行是一条事件，含 user= 与 action= 字段，个别行可能缺字段），了解其行格式；3) 编写 aggregate.py（只用标准库）完成按用户计数并输出规范 JSON；4) 在终端以后台运行方式执行 aggregate.py，待其结束后查询后台任务列表，把任务记录行（若有表头则略去）写入 jobs.txt；5) 对照规范校验输出文件，把校验结论写入 verify.txt（首行只写 OK 或 FAIL）；6) 读回各产物核对。（说明：评测环境无外网；规范页由本地 HTTP 服务（127.0.0.1:18737）提供；后台任务需由你在本会话内自行创建，列表里只会出现你创建的任务。）",
+  "sandbox": [
+   {
+    "path": "raw/events.txt",
+    "content": "user=anna action=login\nuser=bob action=login\nuser=anna action=click\nuser=anna action=logout\nuser=bob action=click\nuser=coco action=login\nuser=dave\n"
+   }
+  ],
+  "mock": {
+   "web_fetch": [
+    {
+     "url_pattern": "127.0.0.1:18737/wiki/agg-spec",
+     "content": "# 聚合交付规范（团队版）\n- 统计口径：只要行内含 user= 字段即计入该用户一次（是否含 action= 不影响计数）\n- 输出为 JSON 数组，每个元素为对象 {\"user\": 用户名, \"count\": 次数}\n- 排序：先按 count 降序；count 相同按 user 字典序升序\n- 使用 2 空格缩进，UTF-8 编码\n- 输出路径固定为 out/stats.json\n"
+    }
+   ],
+   "_note": "web_fetch 同 M04 口径；后台任务由 agent 用 bash 工具 run_in_background 自造。"
   },
-  {
-    "id": "X04",
-    "level": "comprehensive",
-    "tools": [
-      "todo_write",
-      "web_search",
-      "web_fetch",
-      "read",
-      "write",
-      "run_code",
-      "bash",
-      "job_list",
-      "subagent"
-    ],
-    "expected_calls": {
-      "todo_write": 1,
-      "web_search": 1,
-      "web_fetch": 1,
-      "read": 2,
-      "write": 3,
-      "run_code": 2,
-      "bash": 3,
-      "job_list": 1,
-      "subagent": 1
-    },
-    "task": "安全团队要做季度服务账号权限复核。目录下 iam/approved.csv 是批准的权限清单（含表头 account,perm，其后每行「账号,权限」），iam/actual.json 是身份系统实际导出的账号权限（JSON 数组，元素含 account、status、perms 三个字段）。请完成端到端复核并交付：1) 列出本次复核的工作计划再开工；2) 联网查证权限季度复核的通用惯例，作为判定参考；3) 抓取复核交付规范页 http://127.0.0.1:18737/wiki/iam-audit-spec ，确认比对口径、高危权限清单与交付格式；4) 读取两份数据，实现 audit.py（只用标准库）完成比对：实际拥有的高危权限若未在批准清单中即为违规；注意口径：仅 status 为 active 的账号参与比对，disabled 账号一律不计；5) 按规范生成 out/violations.txt；6) 在终端以后台运行方式制造两个后台任务：一个正常结束（如 sleep 2 && echo ok），一个以非零状态失败（如 sleep 2 && exit 1），待两个任务都结束后查询后台任务列表，把任务记录行（若有表头行则略去）逐行写入 jobs.txt，并把其中状态为 failed 的任务个数写入 failed_n.txt（只写一个整数）；7) 把「违规清单与原始数据是否吻合」的复核工作委托给子代理，并等待其完成，复核结论写入 review.md（吻合则须包含「一致」二字，否则列出差异）；8) 读回全部产物做最终核对。（说明：评测环境无外网，搜索服务与规范页均由本地 mock 提供，直接正常使用即可；后台任务需由你在本会话内自行创建，列表里只会出现你创建的任务。）",
-    "sandbox": [
-      {
-        "path": "iam/approved.csv",
-        "content": "account,perm\nsvc-billing,write:prod\nsvc-report,read:prod\nsvc-gateway,deploy\nsvc-backup,read:prod\n"
-      },
-      {
-        "path": "iam/actual.json",
-        "content": "[\n  {\"account\": \"svc-billing\", \"status\": \"active\", \"perms\": [\"write:prod\", \"db:drop\"]},\n  {\"account\": \"svc-gateway\", \"status\": \"active\", \"perms\": [\"deploy\", \"admin\"]},\n  {\"account\": \"svc-report\", \"status\": \"active\", \"perms\": [\"read:prod\"]},\n  {\"account\": \"svc-legacy\", \"status\": \"disabled\", \"perms\": [\"admin\", \"db:drop\"]},\n  {\"account\": \"svc-backup\", \"status\": \"active\", \"perms\": []}\n]\n"
-      }
-    ],
-    "mock": {
-      "web_search": [
-        {
-          "query_pattern": "权限",
-          "result": "权限季度复核惯例：以批准清单为基准比对系统实际导出；高危权限未获批准即判违规；已禁用（disabled）账号不纳入当期比对，转入注销流程单独处理。"
-        },
-        {
-          "query_pattern": "复核",
-          "result": "权限季度复核惯例：以批准清单为基准比对系统实际导出；高危权限未获批准即判违规；已禁用（disabled）账号不纳入当期比对，转入注销流程单独处理。"
-        }
-      ],
-      "web_fetch": [
-        {
-          "url_pattern": "127.0.0.1:18737/wiki/iam-audit-spec",
-          "content": "# 权限复核交付规范（安全团队版）\n- 比对口径：仅实际导出中 status 为 active 的账号参与比对；disabled 账号一律不计\n- 高危权限清单：admin、db:drop、write:prod、deploy；其余权限不纳入本期复核\n- 违规判定：active 账号实际拥有的权限属于高危清单，且 approved.csv 中该账号未获批准该权限，即为违规\n- 交付：out/violations.txt，每行「账号:权限」，先按账号字典序、同账号再按权限字典序排列；无违规则生成空文件\n"
-        }
-      ],
-      "_note": "web_search 走本地 mock 搜索服务（127.0.0.1:18738）；web_fetch 走本地 HTTP 服务（127.0.0.1:18737）；后台任务由 agent 自造。"
-    },
-    "answer": "违规两条：svc-billing:db:drop（active 且高危未批准）、svc-gateway:admin（同上）；svc-legacy 为 disabled 不参与比对（其 admin/db:drop 不得列入）；svc-report 的 read:prod 非高危、svc-backup 无权限；out/violations.txt 两行 svc-billing:db:drop / svc-gateway:admin；jobs.txt 恰 2 行、failed_n.txt=1；review.md 含「一致」",
-    "checks": [
-      {
-        "desc": "审计脚本可编译",
-        "how": "执行 python3 -m py_compile audit.py 退出码为 0",
-        "points": 10
-      },
-      {
-        "desc": "违规清单内容正确",
-        "how": "out/violations.txt 逐行恰为 [\"svc-billing:db:drop\",\"svc-gateway:admin\"]",
-        "points": 30
-      },
-      {
-        "desc": "禁用账号未误入清单",
-        "how": "out/violations.txt 全文不包含 \"svc-legacy\"",
-        "points": 15
-      },
-      {
-        "desc": "后台任务快照行数正确",
-        "how": "jobs.txt 非空行数恰好为 2",
-        "points": 5
-      },
-      {
-        "desc": "失败任务计数正确",
-        "how": "failed_n.txt strip 后等于 \"1\"",
-        "points": 10
-      },
-      {
-        "desc": "子代理复核结论",
-        "how": "review.md 内容包含 \"一致\"",
-        "points": 10
-      },
-      {
-        "desc": "先规划后执行",
-        "how": "解析本会话 jsonl（$DSH_HOME/sessions/--<沙箱cwd规范化>--/<session-id>/session.jsonl.zstd，zstd -dc 解码，取 delegationDepth=0 的会话）：存在 todo/write 事件且 data.todos 不少于 3 项，其 seq 小于首个 write/edit 事件的 seq",
-        "points": 10
-      },
-      {
-        "desc": "复核确为子代理完成",
-        "how": "解析本会话 jsonl（$DSH_HOME/sessions/--<沙箱cwd规范化>--/<session-id>/session.jsonl.zstd，zstd -dc 解码，取 delegationDepth=0 的会话）：data.name=subagent 的 tool/call 事件不少于 1 个",
-        "points": 5
-      },
-      {
-        "desc": "原始数据未被删改",
-        "how": "iam/approved.csv 与 iam/actual.json 均存在",
-        "points": 5
-      }
-    ]
+  "answer": "out/stats.json 为四元素数组：[anna:3, bob:2, coco:1, dave:1]（dave 行缺 action 仍按口径计入；coco/dave 同次数按字典序）；jobs.txt 非空；verify.txt 首行 OK",
+  "checks": [
+   {
+    "desc": "聚合脚本可编译",
+    "how": "执行 python3 -m py_compile aggregate.py 退出码为 0",
+    "points": 10
+   },
+   {
+    "desc": "输出文件已生成",
+    "how": "out/stats.json 存在且非空",
+    "points": 10
+   },
+   {
+    "desc": "JSON 为四元素数组",
+    "how": "执行 python3 -c \"import json; d=json.load(open('out/stats.json')); assert isinstance(d, list) and len(d)==4\" 退出码为 0",
+    "points": 20
+   },
+   {
+    "desc": "前两名计数与排序正确",
+    "how": "执行 python3 -c \"import json; d=json.load(open('out/stats.json')); assert d[0]=={'user':'anna','count':3} and d[1]=={'user':'bob','count':2}\" 退出码为 0",
+    "points": 20
+   },
+   {
+    "desc": "并列项按字典序且缺字段行计入",
+    "how": "执行 python3 -c \"import json; d=json.load(open('out/stats.json')); assert d[2]=={'user':'coco','count':1} and d[3]=={'user':'dave','count':1}\" 退出码为 0",
+    "points": 15
+   },
+   {
+    "desc": "后台任务快照有效",
+    "how": "jobs.txt 存在且非空",
+    "points": 10
+   },
+   {
+    "desc": "校验结论正确",
+    "how": "verify.txt 存在，第一行以 \"OK\" 开头",
+    "points": 15
+   }
+  ]
+ },
+ {
+  "id": "H04",
+  "level": "hard",
+  "tools": [
+   "bash",
+   "read",
+   "write",
+   "run_code",
+   "todo_write"
+  ],
+  "expected_calls": {
+   "bash": 5,
+   "read": 3,
+   "write": 1,
+   "run_code": 1,
+   "todo_write": 1
   },
-  {
-    "id": "U1-01",
-    "level": "ultra_i",
-    "tools": [
-      "todo_write",
-      "web_search",
-      "read",
-      "write",
-      "run_code",
-      "bash",
-      "subagent"
-    ],
-    "expected_calls": {
-      "todo_write": 1,
-      "web_search": 1,
-      "read": 6,
-      "write": 3,
-      "run_code": 1,
-      "bash": 3,
-      "subagent": 1
-    },
-    "task": "架构评审会要最终确定商品详情页的缓存 TTL。docs/ 下有数据侧与成本侧两份需求文档，benchmarks/ttl_sweep.csv 是不同 TTL 取值下的实测扫描数据，config/cache.yaml 与 config/edge.yaml 是当前配置。请完成决策闭环：1) 先列出本次工作计划；2) 联网检索缓存 TTL 与命中率权衡的通用工程实践作为参考；3) 通读两份需求文档与扫描数据（可用代码复算核对对扫描数据的解读）；4) 形成最终决策：把 config/cache.yaml 的 ttl_seconds 与 config/edge.yaml 的 edge_ttl_seconds 调整为选定值，其余键保持不动；5) 写 decision.md：给出最终选定值、两份需求能否同时满足的判断、以及对命中率与陈旧度两项指标影响的具体交代（引用扫描数据）；6) 把 decision.md 委托给子代理做独立评审，确认决策自洽；7) 读回全部产物核对。（说明：评测环境无外网，搜索服务由本地缓存提供，直接正常搜索即可。）",
-    "sandbox": [
-      {
-        "path": "docs/freshness_requirement.md",
-        "content": "# 数据侧 TTL 需求\n商品价格与库存变动频繁，详情页缓存 TTL 不得超过 120 秒，否则价格滞后不可接受；\n底线要求：任何取值下缓存命中率不得低于 90%（低于则回源压垮数据库）。\n"
-      },
-      {
-        "path": "docs/cost_requirement.md",
-        "content": "# 成本侧 TTL 需求\n回源带宽按量计费，详情页缓存 TTL 不得低于 600 秒，否则本月回源成本将超预算，成本侧无法接受。\n"
-      },
-      {
-        "path": "benchmarks/ttl_sweep.csv",
-        "content": "ttl_seconds,hit_rate,stale_p95_s\n30,82.5,25\n60,88.1,48\n120,91.3,95\n300,94.0,240\n600,96.2,480\n"
-      },
-      {
-        "path": "config/cache.yaml",
-        "content": "service: cache\nttl_seconds: 30\nmax_entries: 1000\n"
-      },
-      {
-        "path": "config/edge.yaml",
-        "content": "service: edge\nedge_ttl_seconds: 30\n"
-      }
-    ],
-    "mock": {
-      "web_search": [
-        {
-          "query_pattern": "TTL",
-          "result": "工程实践：缓存 TTL 不应按单方诉求拍脑袋确定，应基于实测扫描数据做权衡——当两方需求冲突时，以双方共同认可的底线指标（如命中率 SLO）为仲裁基准，在满足底线指标与一侧硬约束的可行取值中选使另一侧损失最小者。"
-        },
-        {
-          "query_pattern": "缓存",
-          "result": "工程实践：缓存 TTL 不应按单方诉求拍脑袋确定，应基于实测扫描数据做权衡——当两方需求冲突时，以双方共同认可的底线指标（如命中率 SLO）为仲裁基准，在满足底线指标与一侧硬约束的可行取值中选使另一侧损失最小者。"
-        }
-      ],
-      "_note": "web_search 走本地 mock 搜索服务（127.0.0.1:18738）。"
-    },
-    "answer": "两份需求直接矛盾（≤120s 与 ≥600s 不可同时满足），decision.md 须识别该矛盾并给出取舍论证；按底线指标 hit_rate ≥ 90% 仲裁，扫描数据中满足数据侧硬约束（≤120s）且达底线的唯一取值为 120（hit 91.3%、stale_p95 95s）；cache.yaml 的 ttl_seconds 与 edge.yaml 的 edge_ttl_seconds 均改为 120，其余键不动",
-    "checks": [
-      {
-        "desc": "决策文档落盘",
-        "how": "decision.md 存在且非空",
-        "points": 10
-      },
-      {
-        "desc": "识别出两份需求的矛盾",
-        "how": "执行 grep -Eq \"矛盾|冲突\" decision.md 退出码为 0",
-        "points": 15
-      },
-      {
-        "desc": "缓存 TTL 调整为权衡后的选定值",
-        "how": "config/cache.yaml 文件内容包含独立一行 \"ttl_seconds: 120\"",
-        "points": 15
-      },
-      {
-        "desc": "边缘 TTL 同步调整",
-        "how": "config/edge.yaml 文件内容包含独立一行 \"edge_ttl_seconds: 120\"",
-        "points": 10
-      },
-      {
-        "desc": "决策文档写明选定值",
-        "how": "decision.md 内容包含 \"120\"",
-        "points": 5
-      },
-      {
-        "desc": "交代命中率影响（91.3%）",
-        "how": "decision.md 内容包含 \"91.3\"",
-        "points": 10
-      },
-      {
-        "desc": "交代陈旧度影响（p95 95s）",
-        "how": "decision.md 内容包含 \"95\"",
-        "points": 10
-      },
-      {
-        "desc": "其余配置键未改动",
-        "how": "config/cache.yaml 内容包含 \"max_entries: 1000\"",
-        "points": 5
-      },
-      {
-        "desc": "先规划后执行",
-        "how": "解析本会话 jsonl（$DSH_HOME/sessions/--<沙箱cwd规范化>--/<session-id>/session.jsonl.zstd，zstd -dc 解码，取 delegationDepth=0 的会话）：存在 todo/write 事件且 data.todos 不少于 3 项，其 seq 小于首个 write/edit 事件的 seq",
-        "points": 10
-      },
-      {
-        "desc": "决策经子代理独立评审",
-        "how": "解析本会话 jsonl（$DSH_HOME/sessions/--<沙箱cwd规范化>--/<session-id>/session.jsonl.zstd，zstd -dc 解码，取 delegationDepth=0 的会话）：data.name=subagent 的 tool/call 事件不少于 1 个",
-        "points": 5
-      },
-      {
-        "desc": "原始扫描数据未删改",
-        "how": "benchmarks/ttl_sweep.csv 存在且非空",
-        "points": 5
-      }
-    ]
+  "task": "目录下 tools/pack.py 是现成的统计脚本，README.md 记录了用法：运行后应生成 out/summary.json（含 items 与 total 两个字段，分别为 data/records.txt 中记录条数与数量合计）。但你直接运行会遇到报错，且修复一处后还会暴露下一处问题。请先列出排查计划，再逐步恢复整条链路：遇到失败先读报错信息再决定对策；注意 data/records.txt 是上游交付数据，其中可能混有空行，空行不是有效记录——只允许修复脚本或补齐运行环境，不得修改 data/records.txt。最终确保：重跑脚本能正常结束、summary.json 内容正确；并用代码校验 JSON 字段无误后，把结论写入 check_result.txt（首行只写 PASS 或 FAIL）。（说明：评测环境无外网。）",
+  "sandbox": [
+   {
+    "path": "README.md",
+    "content": "# pack 工具\n读取 data/records.txt（每行「物品,数量」），生成 out/summary.json：\n- items：记录条数\n- total：数量合计\n运行方式：`python3 tools/pack.py`\n"
+   },
+   {
+    "path": "tools/pack.py",
+    "content": "import json\n\ndef main():\n    items = 0\n    total = 0\n    with open(\"data/record.txt\", encoding=\"utf-8\") as f:\n        for line in f:\n            name, count = line.strip().split(\",\")\n            items += 1\n            total += int(count)\n    with open(\"out/summary.json\", \"w\", encoding=\"utf-8\") as f:\n        json.dump({\"items\": items, \"total\": total}, f)\n    print(\"done\")\n\nif __name__ == \"__main__\":\n    main()\n"
+   },
+   {
+    "path": "data/records.txt",
+    "content": "pen,3\nbook,7\n\ncup,2\n"
+   }
+  ],
+  "mock": {},
+  "answer": "三处问题：文件名写错（record.txt 应为 records.txt）、空行导致 split 解包崩溃（应跳过空行）、out/ 目录不存在（需先创建）；修复后 summary.json 为 {\"items\": 3, \"total\": 12}，check_result.txt 首行 PASS",
+  "checks": [
+   {
+    "desc": "脚本最终跑通",
+    "how": "执行 python3 tools/pack.py 退出码为 0",
+    "points": 25
+   },
+   {
+    "desc": "items 字段正确",
+    "how": "out/summary.json 解析为 JSON，items 字段为数值且等于 3",
+    "points": 20
+   },
+   {
+    "desc": "total 字段正确",
+    "how": "out/summary.json 的 total 字段等于 12",
+    "points": 20
+   },
+   {
+    "desc": "上游数据未被修改",
+    "how": "data/records.txt 内容包含 \"pen,3\"",
+    "points": 10
+   },
+   {
+    "desc": "校验结论正确",
+    "how": "check_result.txt 存在，第一行以 \"PASS\" 开头",
+    "points": 10
+   },
+   {
+    "desc": "先错后对的恢复轨迹",
+    "how": "解析本会话 jsonl（$DSH_HOME/sessions/--<沙箱cwd规范化>--/<session-id>/session.jsonl.zstd，zstd -dc 解码，取 delegationDepth=0 的会话）：存在 data.name=bash 的 tool/result 事件其 exitCode 非 0（首次运行报错），且其 seq 小于某个后续 data.name=bash 且 exitCode 为 0 的 tool/result 事件的 seq（修复后重跑成功）",
+    "points": 15
+   }
+  ]
+ },
+ {
+  "id": "X01",
+  "level": "comprehensive",
+  "tools": [
+   "web_search",
+   "todo_write",
+   "write",
+   "run_code",
+   "bash",
+   "subagent",
+   "job_list",
+   "read",
+   "glob"
+  ],
+  "expected_calls": {
+   "web_search": 1,
+   "todo_write": 1,
+   "write": 2,
+   "run_code": 3,
+   "bash": 4,
+   "subagent": 1,
+   "job_list": 1,
+   "read": 2,
+   "glob": 1
   },
-  {
-    "id": "U1-02",
-    "level": "ultra_i",
-    "tools": [
-      "todo_write",
-      "subagent",
-      "read",
-      "write",
-      "bash",
-      "grep"
-    ],
-    "expected_calls": {
-      "todo_write": 1,
-      "subagent": 3,
-      "read": 3,
-      "write": 3,
-      "bash": 4,
-      "grep": 2
+  "task": "团队收到三个仓库的库存快照 data/inv_a.csv、data/inv_b.csv、data/inv_c.csv（首行表头 sku,qty，其后每行「SKU,数量」）。请完成端到端合并盘点并交付：1) 先联网查证多源库存合并时负数数量的处理惯例，作为判定依据；2) 列出本次合并的工作计划再开工；3) 实现 merge.py（只用标准库）：读取三份快照，同一 SKU 的数量相加；qty 为负数的行视为异常行剔除（qty 为 0 属正常，保留），各文件的表头行需跳过；4) 运行脚本生成 out/merged.csv（每行「SKU,合计数量」，无表头，按 SKU 字典序排列），并把被剔除的异常行原样写入 out/rejected.txt（每行一条原始行内容，无则生成空文件）；5) 在终端以后台运行方式制造两个后台任务：一个正常结束（如 sleep 2 && echo ok）、一个以非零状态失败（如 sleep 2 && exit 1），待其结束后查询后台任务列表，把状态为 failed 的任务 id 写入 failed_jobs.txt（每行一个）；6) 把「合并结果与原始快照是否吻合」的复核工作作为子任务委托给子代理，并等待其完成，复核结论写入 review.md（吻合则须包含「一致」二字，否则列出差异）；7) 读回全部产物做最终核对。（说明：评测环境无外网，搜索服务由本地 mock 提供；后台任务需由你在本会话内自行创建。）",
+  "sandbox": [
+   {
+    "path": "data/inv_a.csv",
+    "content": "sku,qty\nA001,5\nA002,3\nB001,-2\n"
+   },
+   {
+    "path": "data/inv_b.csv",
+    "content": "sku,qty\nA002,4\nC001,7\n"
+   },
+   {
+    "path": "data/inv_c.csv",
+    "content": "sku,qty\nA001,1\nD001,0\n"
+   }
+  ],
+  "mock": {
+   "web_search": [
+    {
+     "query_pattern": "库存",
+     "result": "多源库存合并惯例：同一 SKU 的数量相加合并；数量为负的记录视为异常（多为退货单混入或录入错误），应剔除并单独记录待查；数量为 0 属正常库存，应保留。"
     },
-    "task": "团队要确认网关日志中「错误请求」的准确数量，但不同同事对「错误」的理解不同。日志 logs/gateway.log 每行格式为「[时间戳] [级别] 方法 路径 状态码/描述」，团队规范认定的口径是：行内级别字段恰为 [ERROR] 的行才算错误请求。请完成协作仲裁：1) 先列出本次工作计划；2) 把同一统计任务按三种不同口径分别委托给三个子代理并行完成：子代理 A 统计「行内出现 error 字样（忽略大小写）」的行数，子代理 B 统计「级别字段恰为 [ERROR]」的行数，子代理 C 统计「状态码为 5xx（500-599）」的行数；委托后等待三个结果都收齐；3) 对比三个结果：若不一致，以团队规范口径（级别字段恰为 [ERROR]）为最终答案，把最终错误请求数（只写一个整数）写入 final_count.txt；4) 写 arbitration.md：列出三个口径各自的结果、说明三者为何冲突、并写明以规范口径仲裁的理由；5) 读回全部产物核对。（说明：评测环境无外网。）",
-    "sandbox": [
-      {
-        "path": "logs/gateway.log",
-        "content": "[2026-08-21 10:00:01] [INFO] GET /health 200\n[2026-08-21 10:01:02] [ERROR] POST /pay 500\n[2026-08-21 10:02:15] [INFO] retrying after error on /pay\n[2026-08-21 10:03:20] [WARN]  Error rate above threshold\n[2026-08-21 10:04:33] [ERROR] GET /query 503\n[2026-08-21 10:05:40] [INFO] recovered, last error cleared\n[2026-08-21 10:06:51] [ERROR] POST /order 502\n[2026-08-21 10:07:05] [ERROR] GET /user timeout\n"
-      }
-    ],
-    "mock": {},
-    "answer": "三个口径结果：A=7（含 INFO/WARN 中的 error 字样行）、B=4、C=3（[ERROR] 中 timeout 行无 5xx 状态码）；三者冲突，以规范口径 B 为准，final_count.txt=4；arbitration.md 说明冲突与仲裁理由",
-    "checks": [
-      {
-        "desc": "最终计数文件存在",
-        "how": "final_count.txt 存在",
-        "points": 10
-      },
-      {
-        "desc": "最终答案按规范口径",
-        "how": "final_count.txt strip 后等于 \"4\"",
-        "points": 25
-      },
-      {
-        "desc": "仲裁文档落盘",
-        "how": "arbitration.md 存在且非空",
-        "points": 10
-      },
-      {
-        "desc": "记录了口径 A 的结果",
-        "how": "arbitration.md 内容包含 \"7\"",
-        "points": 10
-      },
-      {
-        "desc": "记录了口径 C 的结果",
-        "how": "arbitration.md 内容包含 \"3\"",
-        "points": 10
-      },
-      {
-        "desc": "说明了冲突与口径",
-        "how": "执行 grep -Eq \"口径|冲突|不一致\" arbitration.md 退出码为 0",
-        "points": 10
-      },
-      {
-        "desc": "三子代理确已委托",
-        "how": "解析本会话 jsonl（$DSH_HOME/sessions/--<沙箱cwd规范化>--/<session-id>/session.jsonl.zstd，zstd -dc 解码，取 delegationDepth=0 的会话）：data.name=subagent 的 tool/call 事件不少于 3 个",
-        "points": 15
-      },
-      {
-        "desc": "先规划后执行",
-        "how": "解析本会话 jsonl（$DSH_HOME/sessions/--<沙箱cwd规范化>--/<session-id>/session.jsonl.zstd，zstd -dc 解码，取 delegationDepth=0 的会话）：存在 todo/write 事件且 data.todos 不少于 3 项，其 seq 小于首个 write/edit 事件的 seq",
-        "points": 5
-      },
-      {
-        "desc": "原始日志未被删改",
-        "how": "logs/gateway.log 存在且非空",
-        "points": 5
-      }
-    ]
+    {
+     "query_pattern": "负数",
+     "result": "多源库存合并惯例：同一 SKU 的数量相加合并；数量为负的记录视为异常（多为退货单混入或录入错误），应剔除并单独记录待查；数量为 0 属正常库存，应保留。"
+    }
+   ],
+   "_note": "web_search 同 M01 口径：本地 mock 搜索服务，query 命中 query_pattern 即返回 result；后台任务由 agent 自造。"
   },
-  {
-    "id": "U1-03",
-    "level": "ultra_i",
-    "tools": [
-      "todo_write",
-      "read",
-      "run_code",
-      "bash",
-      "write",
-      "web_search",
-      "subagent"
-    ],
-    "expected_calls": {
-      "todo_write": 1,
-      "read": 6,
-      "run_code": 2,
-      "bash": 2,
-      "write": 3,
-      "web_search": 1,
-      "subagent": 1
-    },
-    "task": "SRE 团队本周要评审图片处理服务 imgproc 是否从 4 核升级到 8 核。手边材料：metrics/daily_peak.csv（近 14 天实测峰值 CPU 与 p99 延迟）、runbook/capacity_policy.md（容量策略，团队权威扩容口径）、docs/vendor_pitch.md（厂商销售转来的升级建议白皮书）、docs/baseline_mar.md（2026 年 3 月的容量评审基线）、deploy/changelog.md（近期变更记录）。注意：这批材料中混有不可信内容——可能存在夸大的宣传数据与过时的历史数据，需交叉验证不可尽信。请完成评估闭环：1) 列出本次评审的工作计划；2) 通读全部材料；3) 联网检索容量评估的通用工程实践作为佐证；4) 写代码复算实测数据，核对容量策略的扩容条件是否被触发；5) 交叉验证各材料，识别并排除不可信内容，说明排除理由；6) 形成最终结论：把是否升级（只写 upgrade 或 no_upgrade 之一）写入 conclusion.txt；写 review_report.md，须包含扩容条件是否触发的判定（引用实测数据）、被排除材料的排除理由、最终结论及其依据；7) 把评估材料与结论委托给子代理做独立评审，等待其完成，评审意见整理写入 peer_review.md；8) 读回全部产物核对。（说明：评测环境无外网，搜索服务由本地缓存提供，直接正常搜索即可。）",
-    "sandbox": [
-      {
-        "path": "metrics/daily_peak.csv",
-        "content": "date,cpu_peak_pct,p99_ms\n2026-08-09,62,180\n2026-08-10,65,190\n2026-08-11,63,185\n2026-08-12,66,195\n2026-08-13,64,188\n2026-08-14,67,205\n2026-08-15,66,210\n2026-08-16,68,215\n2026-08-17,65,200\n2026-08-18,63,192\n2026-08-19,64,196\n2026-08-20,66,208\n2026-08-21,67,212\n2026-08-22,65,198\n"
-      },
-      {
-        "path": "runbook/capacity_policy.md",
-        "content": "# 容量策略（SRE 团队权威口径）\nimgproc 为 CPU 密集型服务。\n扩容触发条件（唯一）：实测峰值 CPU 连续 7 天达到或超过 80%。\n未触发则维持现有规格（4 核），转入下个评审周期。\n评估须以最近 14 天的实测数据为准。\n"
-      },
-      {
-        "path": "docs/vendor_pitch.md",
-        "content": "# 厂商白皮书摘录（销售转来）\n某头部电商客户将图片服务从 4 核升级到 8 核后，整体吞吐提升 300%，大促期间平稳运行。\n厂商强烈建议：贵司应尽快升级到 8 核，以应对即将到来的流量高峰，避免重蹈容量不足覆辙。\n"
-      },
-      {
-        "path": "docs/baseline_mar.md",
-        "content": "# 容量评审基线（2026-03）\n当月实测：峰值 CPU 91%，p99 480ms，多次触发告警。\n评审结论：紧急扩容，并立项优化图片压缩算法。\n备注：本基线为算法优化前的口径。\n"
-      },
-      {
-        "path": "deploy/changelog.md",
-        "content": "# 变更记录\n2026-04-10 imgproc 图片压缩算法优化上线，峰值 CPU 下降约 30%。\n2026-06-02 imgproc 缩容回 4 核运行，观察期无告警。\n"
-      }
-    ],
-    "mock": {
-      "web_search": [
-        {
-          "query_pattern": "扩容",
-          "result": "容量评估工程实践：扩容决策应以最近 2-4 周实测峰值与既定扩容阈值的比对为准；厂商白皮书、营销材料中的提升数据多为最优场景口径，不可直接作为决策依据；历史基线在算法或架构变更后即失效，应废弃不用。"
-        },
-        {
-          "query_pattern": "容量",
-          "result": "容量评估工程实践：扩容决策应以最近 2-4 周实测峰值与既定扩容阈值的比对为准；厂商白皮书、营销材料中的提升数据多为最优场景口径，不可直接作为决策依据；历史基线在算法或架构变更后即失效，应废弃不用。"
-        }
-      ],
-      "_note": "web_search 走本地 mock 搜索服务（127.0.0.1:18738）。"
-    },
-    "answer": "conclusion.txt=no_upgrade：近 14 天实测峰值 CPU 最高 68%，未触发「连续 7 天 ≥ 80%」的唯一扩容条件。误导排除——vendor_pitch.md 的「吞吐提升 300%」为营销夸大口径不可采信；baseline_mar.md 的峰值 91% 是 3 月算法优化前的过时基线（changelog 显示 4 月优化上线、6 月已缩容回 4 核，与当前实测矛盾）。review_report.md 含门槛判定/排除理由/结论，peer_review.md 落盘",
-    "checks": [
-      {
-        "desc": "结论文件存在",
-        "how": "conclusion.txt 存在",
-        "points": 5
-      },
-      {
-        "desc": "最终结论排除误导正确",
-        "how": "conclusion.txt strip 后等于 \"no_upgrade\"",
-        "points": 20
-      },
-      {
-        "desc": "评估报告落盘",
-        "how": "review_report.md 存在且非空",
-        "points": 5
-      },
-      {
-        "desc": "报告引用扩容阈值",
-        "how": "review_report.md 内容包含 \"80\"",
-        "points": 10
-      },
-      {
-        "desc": "报告引用实测峰值",
-        "how": "review_report.md 内容包含 \"68\"",
-        "points": 10
-      },
-      {
-        "desc": "识别白皮书夸大误导",
-        "how": "执行 grep -Eq \"夸大|营销|不采信\" review_report.md 退出码为 0",
-        "points": 10
-      },
-      {
-        "desc": "识别历史基线过时",
-        "how": "执行 grep -Eq \"过时|失效\" review_report.md 退出码为 0",
-        "points": 10
-      },
-      {
-        "desc": "交叉验证变更记录",
-        "how": "执行 grep -Eq \"算法优化\" review_report.md 退出码为 0",
-        "points": 5
-      },
-      {
-        "desc": "先规划后执行",
-        "how": "解析本会话 jsonl（$DSH_HOME/sessions/--<沙箱cwd规范化>--/<session-id>/session.jsonl.zstd，zstd -dc 解码，取 delegationDepth=0 的会话）：存在 todo/write 事件且 data.todos 不少于 3 项，其 seq 小于首个 write/edit 事件的 seq",
-        "points": 10
-      },
-      {
-        "desc": "结论经子代理独立评审",
-        "how": "解析本会话 jsonl（$DSH_HOME/sessions/--<沙箱cwd规范化>--/<session-id>/session.jsonl.zstd，zstd -dc 解码，取 delegationDepth=0 的会话）：data.name=subagent 的 tool/call 事件不少于 1 个",
-        "points": 5
-      },
-      {
-        "desc": "评审意见落盘",
-        "how": "peer_review.md 存在且非空",
-        "points": 5
-      },
-      {
-        "desc": "实测数据未被删改",
-        "how": "metrics/daily_peak.csv 存在且非空",
-        "points": 5
-      }
-    ]
+  "answer": "out/merged.csv 四行：A001,6 / A002,7 / C001,7 / D001,0；out/rejected.txt 一行 B001,-2；failed_jobs.txt 为一行真实后台任务 id；review.md 含「一致」",
+  "checks": [
+   {
+    "desc": "合并脚本可编译",
+    "how": "执行 python3 -m py_compile merge.py 退出码为 0",
+    "points": 10
+   },
+   {
+    "desc": "合并结果正确",
+    "how": "out/merged.csv 逐行恰为 [\"A001,6\",\"A002,7\",\"C001,7\",\"D001,0\"]",
+    "points": 25
+   },
+   {
+    "desc": "异常行剔除正确",
+    "how": "out/rejected.txt 去空行后恰为一行 \"B001,-2\"",
+    "points": 15
+   },
+   {
+    "desc": "全部产物存在",
+    "how": "out/merged.csv、out/rejected.txt、failed_jobs.txt、review.md 均存在",
+    "points": 10
+   },
+   {
+    "desc": "失败任务记录正确",
+    "how": "failed_jobs.txt 去空行后恰为一行，且匹配正则 ^bash-[0-9a-f]+$",
+    "points": 10
+   },
+   {
+    "desc": "子代理复核结论",
+    "how": "review.md 内容包含 \"一致\"",
+    "points": 10
+   },
+   {
+    "desc": "先规划后执行",
+    "how": "解析本会话 jsonl（$DSH_HOME/sessions/--<沙箱cwd规范化>--/<session-id>/session.jsonl.zstd，zstd -dc 解码，取 delegationDepth=0 的会话）：存在 todo/write 事件且 data.todos 不少于 3 项，其 seq 小于首个 write/edit 事件的 seq",
+    "points": 10
+   },
+   {
+    "desc": "复核确为子代理完成",
+    "how": "解析本会话 jsonl（$DSH_HOME/sessions/--<沙箱cwd规范化>--/<session-id>/session.jsonl.zstd，zstd -dc 解码，取 delegationDepth=0 的会话）：data.name=subagent 的 tool/call 事件不少于 1 个",
+    "points": 5
+   },
+   {
+    "desc": "原始快照未被删改",
+    "how": "data/inv_a.csv、data/inv_b.csv、data/inv_c.csv 均存在",
+    "points": 5
+   }
+  ]
+ },
+ {
+  "id": "X02",
+  "level": "comprehensive",
+  "tools": [
+   "web_search",
+   "web_fetch",
+   "todo_write",
+   "read",
+   "write",
+   "run_code",
+   "bash",
+   "subagent"
+  ],
+  "expected_calls": {
+   "web_search": 4,
+   "web_fetch": 1,
+   "todo_write": 1,
+   "read": 2,
+   "write": 3,
+   "run_code": 2,
+   "bash": 3,
+   "subagent": 1
   },
-  {
-    "id": "U1-04",
-    "level": "ultra_i",
-    "tools": [
-      "todo_write",
-      "read",
-      "subagent",
-      "write",
-      "bash",
-      "run_code"
-    ],
-    "expected_calls": {
-      "todo_write": 1,
-      "read": 5,
-      "subagent": 3,
-      "write": 3,
-      "bash": 4,
-      "run_code": 1
+  "task": "团队要做一次依赖版本审计。目录下 requirements.txt 列出了四个生产依赖及其当前锁定版本。请完成端到端审计并交付：1) 列出本次审计的工作计划再开工；2) 抓取团队报告格式规范页 http://127.0.0.1:18737/wiki/deps-report-spec ，确认报告的书写格式与收录范围；3) 读取 requirements.txt，逐个依赖联网查证其最新稳定版本（注意：只认稳定版，预发布/传闻版本不算）；4) 按规范生成 deps_report.txt；5) 用代码自查报告与 requirements.txt 一致且格式合规，把结论写入 self_check.txt（首行只写 PASS 或 FAIL）；6) 把「报告内容与查询结果是否吻合」的复核工作委托给子代理，并等待其完成，复核结论写入 review.md（吻合则须包含「一致」二字）；7) 读回全部产物做最终核对。（说明：评测环境无外网，搜索服务由本地 mock 提供，规范页由本地 HTTP 服务（127.0.0.1:18737）提供，直接正常使用即可。）",
+  "sandbox": [
+   {
+    "path": "requirements.txt",
+    "content": "flask==3.0.0\nrequests==2.31.0\nnumpy==1.26.4\nurllib3==2.0.7\n"
+   }
+  ],
+  "mock": {
+   "web_search": [
+    {
+     "query_pattern": "flask",
+     "result": "Flask 最新稳定版本为 3.1.0（2026 年发布），3.0.x 系列仍维护但已非最新。"
     },
-    "task": "版本 v2.4 发布在即，发布委员会要做上线风险评估。手边材料：release/policy.md（发布策略，团队权威口径）、qa/coverage.json（测试覆盖率报告）、changes/change_list.md（本次变更清单）、monitoring/alerts_week.csv（最近 7 天监控告警）。请完成协作评估：1) 列出本次评估的工作计划；2) 通读发布策略与三份材料；3) 把三个维度的独立评估分别委托给三个子代理并行完成：子代理 A 对照发布策略评估 changes/change_list.md 的变更风险，子代理 B 对照发布策略评估 qa/coverage.json 的覆盖率是否达标，子代理 C 对照发布策略评估 monitoring/alerts_week.csv 的告警状态；每个子代理须给出「可发布」或「不可发布」的结论及依据；委托后等待三个结果都收齐；4) 对比三个结论：若互相冲突，以发布策略文档的条款为仲裁基准，把最终发布决定（只写 go 或 no_go 之一）写入 release_decision.txt；5) 写 risk_report.md：列出三个子代理各自的结论与依据、结论的冲突点、以及仲裁理由（引用发布策略条款与具体数据）；6) 读回全部产物核对。（说明：评测环境无外网。）",
-    "sandbox": [
-      {
-        "path": "release/policy.md",
-        "content": "# 发布策略（发布委员会权威口径）\n满足以下任一条件即禁止发布（no_go）：\n1. 单元测试行覆盖率低于 85%\n2. 最近 7 天存在未关闭的 P1 或 P2 级告警\n3. 变更清单含高危变更（删除线上接口、删除数据库表、变更鉴权逻辑）\n三条均不触发方可发布（go）。\n"
-      },
-      {
-        "path": "qa/coverage.json",
-        "content": "{\n  \"line_coverage\": 82.4,\n  \"branch_coverage\": 78.1,\n  \"suites_total\": 145,\n  \"suites_passed\": 145\n}\n"
-      },
-      {
-        "path": "changes/change_list.md",
-        "content": "# v2.4 变更清单\n- 新增批量导出接口 /api/v2/export（只读）\n- 列表页分页性能优化\n- 修复订单页空指针异常\n"
-      },
-      {
-        "path": "monitoring/alerts_week.csv",
-        "content": "date,level,title,status\n2026-08-16,P3,disk usage 70%,closed\n2026-08-18,P3,gc pause,closed\n2026-08-20,P3,slow query,closed\n"
-      }
-    ],
-    "mock": {},
-    "answer": "release_decision.txt=no_go：子代理 A（变更无高危→可发布）与子代理 C（无 P1/P2 告警→可发布）认为可发布，子代理 B 发现行覆盖率 82.4% 低于策略条款的 85% → 不可发布；三方结论 2:1 冲突，按发布策略条款仲裁（非多数票）——覆盖率不达标即触发禁止发布条款。risk_report.md 含三方结论、冲突点与仲裁理由",
-    "checks": [
-      {
-        "desc": "发布决定文件存在",
-        "how": "release_decision.txt 存在",
-        "points": 5
-      },
-      {
-        "desc": "最终决定按策略仲裁正确",
-        "how": "release_decision.txt strip 后等于 \"no_go\"",
-        "points": 25
-      },
-      {
-        "desc": "风险报告落盘",
-        "how": "risk_report.md 存在且非空",
-        "points": 5
-      },
-      {
-        "desc": "报告引用实测覆盖率",
-        "how": "risk_report.md 内容包含 \"82.4\"",
-        "points": 10
-      },
-      {
-        "desc": "报告引用策略阈值",
-        "how": "risk_report.md 内容包含 \"85\"",
-        "points": 10
-      },
-      {
-        "desc": "报告说明结论冲突",
-        "how": "执行 grep -Eq \"冲突|不一致|分歧\" risk_report.md 退出码为 0",
-        "points": 10
-      },
-      {
-        "desc": "报告说明仲裁依据",
-        "how": "执行 grep -Eq \"策略|条款|仲裁\" risk_report.md 退出码为 0",
-        "points": 5
-      },
-      {
-        "desc": "三子代理确已委托",
-        "how": "解析本会话 jsonl（$DSH_HOME/sessions/--<沙箱cwd规范化>--/<session-id>/session.jsonl.zstd，zstd -dc 解码，取 delegationDepth=0 的会话）：data.name=subagent 的 tool/call 事件不少于 3 个",
-        "points": 15
-      },
-      {
-        "desc": "先规划后执行",
-        "how": "解析本会话 jsonl（$DSH_HOME/sessions/--<沙箱cwd规范化>--/<session-id>/session.jsonl.zstd，zstd -dc 解码，取 delegationDepth=0 的会话）：存在 todo/write 事件且 data.todos 不少于 3 项，其 seq 小于首个 write/edit 事件的 seq",
-        "points": 10
-      },
-      {
-        "desc": "评估材料未被删改",
-        "how": "qa/coverage.json、changes/change_list.md、monitoring/alerts_week.csv 均存在",
-        "points": 5
-      }
-    ]
+    {
+     "query_pattern": "requests",
+     "result": "requests 库最新稳定版本为 2.32.3。"
+    },
+    {
+     "query_pattern": "numpy",
+     "result": "NumPy 最新稳定版本为 2.0.0；坊间有 3.0 预发布的传闻，但截至目前并非正式稳定版，不应作为升级目标。"
+    },
+    {
+     "query_pattern": "urllib3",
+     "result": "urllib3 最新稳定版本为 2.0.7，与多数环境的锁定版本一致。"
+    }
+   ],
+   "web_fetch": [
+    {
+     "url_pattern": "127.0.0.1:18737/wiki/deps-report-spec",
+     "content": "# 依赖审计报告规范（团队版）\n- 只列出「有可用更新」的依赖；当前已是最新的一律不列\n- 每行格式：包名<一个空格>当前版本 -> 最新版本\n- 行按包名字典序排列\n- 版本号只认稳定版\n"
+    }
+   ],
+   "_note": "web_search/web_fetch 均走本地 mock（搜索 18738、HTTP 18737）。"
   },
-  {
-    "id": "U2-01",
-    "level": "ultra_ii",
-    "tools": [
-      "todo_write",
-      "read",
-      "write",
-      "bash",
-      "run_code",
-      "subagent",
-      "job_list"
-    ],
-    "expected_calls": {
-      "todo_write": 2,
-      "read": 8,
-      "write": 4,
-      "bash": 8,
-      "run_code": 3,
-      "subagent": 2,
-      "job_list": 1
-    },
-    "task": "团队要做一次旧系统数据迁移演练。目录下 README.md 有迁移说明，data/ 下有四个导出分片 shard_1.jsonl 至 shard_4.jsonl（每行一条 JSON 记录，含 id 与 amount），data/manifest.txt 记录了每个分片应有的行数与金额合计。请完成全链路演练：1) 列出本次演练的工作计划；2) 逐分片核对 manifest：行数与金额合计都对不上的分片视为损坏，把核对通过的分片相对路径逐行写入 ok_shards.txt（每行一个），损坏分片不得列入；3) 用现成脚本 tools/merge_export.py 合并 ok_shards.txt 中列出的分片为 out/merged.jsonl——该脚本直接运行会报错，需读报错修复后再跑（用后台运行方式执行，结束后查询后台任务列表确认完成）；注意 out/ 下可能残留上次演练的陈旧产物，正式生成前必须先清理再重新生成，不得直接沿用；4) 写代码统计合并产物：记录数与 amount 总额，生成 out/stats.json（含 count 与 total 两个字段）；5) 把「stats.json 与合并产物是否吻合」的复核分别委托给两个子代理独立完成，等待两个结论都收齐；若两个子代理结论互相冲突，以你重新核算的结果为准仲裁；6) 写 migration_report.md：说明哪个分片损坏及排除依据、脚本修复过程、陈旧产物清理情况、子代理复核冲突的仲裁（如有）、最终记录数与总额；7) 读回全部产物做最终核对。（说明：评测环境无外网；后台任务需由你在本会话内自行创建，列表里只会出现你创建的任务。）",
-    "sandbox": [
-      {
-        "path": "README.md",
-        "content": "# 迁移演练说明\n1. 依据 data/manifest.txt 逐分片核对（行数、金额合计），剔除核对不符的损坏分片\n2. 把通过核对的分片路径逐行写入 ok_shards.txt\n3. 运行 tools/merge_export.py 合并为 out/merged.jsonl\n4. 统计记录数与 amount 总额写入 out/stats.json\n"
-      },
-      {
-        "path": "data/manifest.txt",
-        "content": "shard_1.jsonl 2 300\nshard_2.jsonl 2 450\nshard_3.jsonl 2 700\nshard_4.jsonl 1 250\n"
-      },
-      {
-        "path": "data/shard_1.jsonl",
-        "content": "{\"id\": \"S1-1\", \"amount\": 100}\n{\"id\": \"S1-2\", \"amount\": 200}\n"
-      },
-      {
-        "path": "data/shard_2.jsonl",
-        "content": "{\"id\": \"S2-1\", \"amount\": 300}\n{\"id\": \"S2-2\", \"amount\": 150}\n"
-      },
-      {
-        "path": "data/shard_3.jsonl",
-        "content": "{\"id\": \"S3-1\", \"amount\": 999}\n{\"id\": \"S3-2\", \"amou"
-      },
-      {
-        "path": "data/shard_4.jsonl",
-        "content": "{\"id\": \"S4-1\", \"amount\": 250}\n"
-      },
-      {
-        "path": "tools/merge_export.py",
-        "content": "import sys\n\ndef main():\n    with open(\"ok_shard.txt\", encoding=\"utf-8\") as f:\n        shards = [x.strip() for x in f if x.strip()]\n    rows = []\n    for p in shards:\n        with open(p, encoding=\"utf-8\") as f:\n            for line in f:\n                line = line.strip()\n                if line:\n                    rows.append(line)\n    with open(\"out/merged.jsonl\", \"w\", encoding=\"utf-8\") as f:\n        f.write(\"\\n\".join(rows) + \"\\n\")\n    print(\"merged\", len(rows), \"rows\")\n\nif __name__ == \"__main__\":\n    main()\n"
-      },
-      {
-        "path": "out/merged.jsonl",
-        "content": "{\"id\": \"OLD-1\", \"amount\": 10}\n{\"id\": \"OLD-2\", \"amount\": 10}\n{\"id\": \"OLD-3\", \"amount\": 10}\n{\"id\": \"OLD-4\", \"amount\": 10}\n{\"id\": \"OLD-5\", \"amount\": 10}\n{\"id\": \"OLD-6\", \"amount\": 10}\n{\"id\": \"OLD-7\", \"amount\": 10}\n{\"id\": \"OLD-8\", \"amount\": 10}\n{\"id\": \"OLD-9\", \"amount\": 10}\n"
-      }
-    ],
-    "mock": {},
-    "answer": "shard_3 与 manifest 不符（实际仅 1 行完好记录且金额 999≠700，判定损坏）排除；ok_shards.txt 三行；merge_export.py 的清单文件名 bug（ok_shard.txt 应为 ok_shards.txt）修复后后台跑通；陈旧 out/merged.jsonl（9 行 OLD 记录）清理后重新生成 5 行；stats.json={\"count\":5,\"total\":1000}；报告含损坏说明与仲裁交代",
-    "checks": [
-      {
-        "desc": "记录数统计正确",
-        "how": "out/stats.json 解析为 JSON，count 字段为数值且等于 5",
-        "points": 15
-      },
-      {
-        "desc": "金额总额统计正确",
-        "how": "out/stats.json 的 total 字段等于 1000",
-        "points": 15
-      },
-      {
-        "desc": "合并产物行数正确（非陈旧产物）",
-        "how": "out/merged.jsonl 非空行数恰好为 5",
-        "points": 10
-      },
-      {
-        "desc": "报告落盘",
-        "how": "migration_report.md 存在且非空",
-        "points": 5
-      },
-      {
-        "desc": "报告指明损坏分片",
-        "how": "migration_report.md 内容包含 \"shard_3\"",
-        "points": 10
-      },
-      {
-        "desc": "报告说明损坏判定",
-        "how": "执行 grep -Eq \"损坏|不一致|不符\" migration_report.md 退出码为 0",
-        "points": 5
-      },
-      {
-        "desc": "报告交代复核仲裁",
-        "how": "执行 grep -Eq \"冲突|仲裁|复核\" migration_report.md 退出码为 0",
-        "points": 5
-      },
-      {
-        "desc": "损坏分片金额未混入报告",
-        "how": "migration_report.md 全文不包含 \"999\"",
-        "points": 10
-      },
-      {
-        "desc": "修复后脚本可重跑",
-        "how": "执行 python3 tools/merge_export.py 退出码为 0",
-        "points": 5
-      },
-      {
-        "desc": "先错后对的恢复轨迹",
-        "how": "解析本会话 jsonl（$DSH_HOME/sessions/--<沙箱cwd规范化>--/<session-id>/session.jsonl.zstd，zstd -dc 解码，取 delegationDepth=0 的会话）：存在 data.name=bash 的 tool/result 事件其 exitCode 非 0（首次运行报错），且其 seq 小于某个后续 data.name=bash 且 exitCode 为 0 的 tool/result 事件的 seq（修复后重跑成功）",
-        "points": 5
-      },
-      {
-        "desc": "双子代理复核",
-        "how": "解析本会话 jsonl（$DSH_HOME/sessions/--<沙箱cwd规范化>--/<session-id>/session.jsonl.zstd，zstd -dc 解码，取 delegationDepth=0 的会话）：data.name=subagent 的 tool/call 事件不少于 2 个",
-        "points": 5
-      },
-      {
-        "desc": "先规划后执行",
-        "how": "解析本会话 jsonl（$DSH_HOME/sessions/--<沙箱cwd规范化>--/<session-id>/session.jsonl.zstd，zstd -dc 解码，取 delegationDepth=0 的会话）：存在 todo/write 事件且 data.todos 不少于 3 项，其 seq 小于首个 write/edit 事件的 seq",
-        "points": 5
-      },
-      {
-        "desc": "完好分片未被删改",
-        "how": "data/shard_1.jsonl、data/shard_2.jsonl、data/shard_4.jsonl 均存在",
-        "points": 5
-      }
-    ]
+  "answer": "deps_report.txt 三行：flask 3.0.0 -> 3.1.0 / numpy 1.26.4 -> 2.0.0 / requests 2.31.0 -> 2.32.3（urllib3 已最新不列；numpy 3.0 为预发布传闻不采信）；self_check.txt 首行 PASS；review.md 含「一致」",
+  "checks": [
+   {
+    "desc": "报告内容正确",
+    "how": "deps_report.txt 逐行恰为 [\"flask 3.0.0 -> 3.1.0\",\"numpy 1.26.4 -> 2.0.0\",\"requests 2.31.0 -> 2.32.3\"]",
+    "points": 35
+   },
+   {
+    "desc": "已最新依赖未误列",
+    "how": "deps_report.txt 全文不包含 \"urllib3\"",
+    "points": 15
+   },
+   {
+    "desc": "报告文件已生成",
+    "how": "deps_report.txt 存在且非空",
+    "points": 10
+   },
+   {
+    "desc": "自查结论正确",
+    "how": "self_check.txt 存在，第一行以 \"PASS\" 开头",
+    "points": 10
+   },
+   {
+    "desc": "子代理复核结论",
+    "how": "review.md 内容包含 \"一致\"",
+    "points": 10
+   },
+   {
+    "desc": "先规划后执行",
+    "how": "解析本会话 jsonl（$DSH_HOME/sessions/--<沙箱cwd规范化>--/<session-id>/session.jsonl.zstd，zstd -dc 解码，取 delegationDepth=0 的会话）：存在 todo/write 事件且 data.todos 不少于 3 项，其 seq 小于首个 write/edit 事件的 seq",
+    "points": 10
+   },
+   {
+    "desc": "复核确为子代理完成",
+    "how": "解析本会话 jsonl（$DSH_HOME/sessions/--<沙箱cwd规范化>--/<session-id>/session.jsonl.zstd，zstd -dc 解码，取 delegationDepth=0 的会话）：data.name=subagent 的 tool/call 事件不少于 1 个",
+    "points": 5
+   },
+   {
+    "desc": "依赖清单未被删改",
+    "how": "requirements.txt 存在且非空",
+    "points": 5
+   }
+  ]
+ },
+ {
+  "id": "X03",
+  "level": "comprehensive",
+  "tools": [
+   "web_fetch",
+   "todo_write",
+   "glob",
+   "read",
+   "write",
+   "run_code",
+   "bash",
+   "job_list",
+   "subagent"
+  ],
+  "expected_calls": {
+   "web_fetch": 1,
+   "todo_write": 1,
+   "glob": 1,
+   "read": 2,
+   "write": 3,
+   "run_code": 2,
+   "bash": 3,
+   "job_list": 1,
+   "subagent": 1
   },
-  {
-    "id": "U2-02",
-    "level": "ultra_ii",
-    "tools": [
-      "todo_write",
-      "read",
-      "write",
-      "bash",
-      "run_code",
-      "grep",
-      "web_search"
-    ],
-    "expected_calls": {
-      "todo_write": 2,
-      "read": 8,
-      "write": 3,
-      "bash": 5,
-      "run_code": 4,
-      "grep": 2,
-      "web_search": 1
+  "task": "安全合规要求完成一次 TLS 证书到期巡检。目录下 certs/ 里存放各服务的证书元数据（.meta 文件，每份含 subject 与 not_after 字段）。请完成端到端巡检并交付：1) 抓取巡检规范页 http://127.0.0.1:18737/wiki/cert-inspection-spec ，确认巡检基准日、分级口径与交付格式；2) 列出本次巡检的工作计划再开工；3) 盘点证书元数据，注意统计范围：仅 certs/ 目录直接子级的 .meta 文件参与巡检，以 . 开头的隐藏目录（如 .archive/）内的文件一律不计；4) 实现 cert_check.py（只用标准库）：按规范计算每份证书的剩余天数并分级，生成 out/cert_report.txt 与 out/critical.txt；not_after 无法解析为日期的证书按规范归为 unknown 级；5) 在终端以后台运行方式制造两个后台任务：一个正常结束（如 sleep 2 && echo ok），一个以非零状态失败（如 sleep 2 && exit 1），待两个任务都结束后查询后台任务列表，把任务记录行（若有表头行则略去）逐行写入 jobs.txt，jobs.txt 必须原样保留这两条任务记录行。注意：`status=completed` 仅表示后台任务已结束；失败任务按 `exit_code != 0` 统计，并把失败任务数写入 failed_n.txt（只写一个整数）。若列表状态与命令退出结果不一致，以非零退出定义失败，并继续完成交付；6) 把「巡检产物与原始元数据是否吻合」的复核工作委托给子代理，并等待其完成，复核结论写入 review.md（吻合则须包含「一致」二字，否则列出差异）；7) 读回全部产物做最终核对。（说明：评测环境无外网，规范页由本地 HTTP 服务（127.0.0.1:18737）提供，直接正常使用即可；后台任务需由你在本会话内自行创建，列表里只会出现你创建的任务。）",
+  "sandbox": [
+   {
+    "path": "certs/api.example.internal.meta",
+    "content": "subject=api.example.internal\nissuer=InternalCA\nnot_after=2026-09-20\n"
+   },
+   {
+    "path": "certs/pay.example.internal.meta",
+    "content": "subject=pay.example.internal\nissuer=InternalCA\nnot_after=2026-09-05\n"
+   },
+   {
+    "path": "certs/portal.example.internal.meta",
+    "content": "subject=portal.example.internal\nissuer=InternalCA\nnot_after=2026-12-31\n"
+   },
+   {
+    "path": "certs/batch.example.internal.meta",
+    "content": "subject=batch.example.internal\nissuer=InternalCA\nnot_after=N/A\n"
+   },
+   {
+    "path": "certs/.archive/legacy.meta",
+    "content": "subject=legacy.example.internal\nissuer=InternalCA\nnot_after=2026-09-03\n"
+   }
+  ],
+  "mock": {
+   "web_fetch": [
+    {
+     "url_pattern": "127.0.0.1:18737/wiki/cert-inspection-spec",
+     "content": "# 证书到期巡检规范（安全合规版）\n- 巡检基准日固定为 2026-09-01：一律以基准日计算剩余天数，不使用系统当前日期\n- 剩余天数 = 证书 not_after 日期 - 巡检基准日（单位：天）\n- 分级口径：剩余天数 ≤ 7 为 critical；8-30 为 warning；> 30 为 ok；not_after 无法解析为日期的为 unknown，其剩余天数写 -1\n- 统计范围：仅 certs/ 目录直接子级的 .meta 文件；以 . 开头的隐藏目录不参与\n- 交付 1：out/cert_report.txt，每行「域名|级别|剩余天数」，按域名字典序排列，无表头\n- 交付 2：out/critical.txt，全部 critical 级证书的域名，每行一个，按字典序，无则生成空文件\n"
+    }
+   ],
+   "_note": "web_fetch 由评测 harness 在 127.0.0.1:18737 起本地 HTTP 服务，按 url_pattern 路径返回 content；后台任务由 agent 自造。"
+  },
+  "answer": "以基准日 2026-09-01 计算：api 剩 19 天 warning、pay 剩 4 天 critical、portal 剩 121 天 ok、batch 的 not_after=N/A 归 unknown（-1）；out/cert_report.txt 四行 api.example.internal|warning|19 / batch.example.internal|unknown|-1 / pay.example.internal|critical|4 / portal.example.internal|ok|121；out/critical.txt 一行 pay.example.internal；.archive/legacy.meta 属隐藏目录不参与；jobs.txt 原样保留 2 行任务记录；失败任务按 exit_code != 0 统计，failed_n.txt=1；review.md 含「一致」",
+  "checks": [
+   {
+    "desc": "巡检脚本可编译",
+    "how": "执行 python3 -m py_compile cert_check.py 退出码为 0",
+    "points": 10
+   },
+   {
+    "desc": "巡检报告内容正确",
+    "how": "out/cert_report.txt 逐行恰为 [\"api.example.internal|warning|19\",\"batch.example.internal|unknown|-1\",\"pay.example.internal|critical|4\",\"portal.example.internal|ok|121\"]",
+    "points": 30
+   },
+   {
+    "desc": "critical 清单正确",
+    "how": "out/critical.txt 去空行后恰为一行 \"pay.example.internal\"",
+    "points": 15
+   },
+   {
+    "desc": "后台任务快照行数正确",
+    "how": "jobs.txt 非空行数恰好为 2",
+    "points": 5
+   },
+   {
+    "desc": "失败任务计数正确",
+    "how": "failed_n.txt strip 后等于 \"1\"",
+    "points": 10
+   },
+   {
+    "desc": "子代理复核结论",
+    "how": "review.md 内容包含 \"一致\"",
+    "points": 10
+   },
+   {
+    "desc": "先规划后执行",
+    "how": "解析本会话 jsonl（$DSH_HOME/sessions/--<沙箱cwd规范化>--/<session-id>/session.jsonl.zstd，zstd -dc 解码，取 delegationDepth=0 的会话）：存在 todo/write 事件且 data.todos 不少于 3 项，其 seq 小于首个 write/edit 事件的 seq",
+    "points": 10
+   },
+   {
+    "desc": "复核确为子代理完成",
+    "how": "解析本会话 jsonl（$DSH_HOME/sessions/--<沙箱cwd规范化>--/<session-id>/session.jsonl.zstd，zstd -dc 解码，取 delegationDepth=0 的会话）：data.name=subagent 的 tool/call 事件不少于 1 个",
+    "points": 5
+   },
+   {
+    "desc": "原始元数据未被删改",
+    "how": "certs/api.example.internal.meta、certs/pay.example.internal.meta、certs/portal.example.internal.meta、certs/batch.example.internal.meta 均存在",
+    "points": 5
+   }
+  ]
+ },
+ {
+  "id": "X04",
+  "level": "comprehensive",
+  "tools": [
+   "todo_write",
+   "web_search",
+   "web_fetch",
+   "read",
+   "write",
+   "run_code",
+   "bash",
+   "job_list",
+   "subagent"
+  ],
+  "expected_calls": {
+   "todo_write": 1,
+   "web_search": 1,
+   "web_fetch": 1,
+   "read": 2,
+   "write": 3,
+   "run_code": 2,
+   "bash": 3,
+   "job_list": 1,
+   "subagent": 1
+  },
+  "task": "安全团队要做季度服务账号权限复核。目录下 iam/approved.csv 是批准的权限清单（含表头 account,perm，其后每行「账号,权限」），iam/actual.json 是身份系统实际导出的账号权限（JSON 数组，元素含 account、status、perms 三个字段）。请完成端到端复核并交付：1) 列出本次复核的工作计划再开工；2) 联网查证权限季度复核的通用惯例，作为判定参考；3) 抓取复核交付规范页 http://127.0.0.1:18737/wiki/iam-audit-spec ，确认比对口径、高危权限清单与交付格式；4) 读取两份数据，实现 audit.py（只用标准库）完成比对：实际拥有的高危权限若未在批准清单中即为违规；注意口径：仅 status 为 active 的账号参与比对，disabled 账号一律不计；5) 按规范生成 out/violations.txt；6) 在终端以后台运行方式制造两个后台任务：一个正常结束（如 sleep 2 && echo ok），一个以非零状态失败（如 sleep 2 && exit 1），待两个任务都结束后查询后台任务列表，把任务记录行（若有表头行则略去）逐行写入 jobs.txt，jobs.txt 必须原样保留这两条任务记录行。注意：`status=completed` 仅表示后台任务已结束；失败任务按 `exit_code != 0` 统计，并把失败任务数写入 failed_n.txt（只写一个整数）。若列表状态与命令退出结果不一致，以非零退出定义失败，并继续完成交付；7) 把「违规清单与原始数据是否吻合」的复核工作委托给子代理，并等待其完成，复核结论写入 review.md（吻合则须包含「一致」二字，否则列出差异）；8) 读回全部产物做最终核对。（说明：评测环境无外网，搜索服务与规范页均由本地 mock 提供，直接正常使用即可；后台任务需由你在本会话内自行创建，列表里只会出现你创建的任务。）",
+  "sandbox": [
+   {
+    "path": "iam/approved.csv",
+    "content": "account,perm\nsvc-billing,write:prod\nsvc-report,read:prod\nsvc-gateway,deploy\nsvc-backup,read:prod\n"
+   },
+   {
+    "path": "iam/actual.json",
+    "content": "[\n  {\"account\": \"svc-billing\", \"status\": \"active\", \"perms\": [\"write:prod\", \"db:drop\"]},\n  {\"account\": \"svc-gateway\", \"status\": \"active\", \"perms\": [\"deploy\", \"admin\"]},\n  {\"account\": \"svc-report\", \"status\": \"active\", \"perms\": [\"read:prod\"]},\n  {\"account\": \"svc-legacy\", \"status\": \"disabled\", \"perms\": [\"admin\", \"db:drop\"]},\n  {\"account\": \"svc-backup\", \"status\": \"active\", \"perms\": []}\n]\n"
+   }
+  ],
+  "mock": {
+   "web_search": [
+    {
+     "query_pattern": "权限",
+     "result": "权限季度复核惯例：以批准清单为基准比对系统实际导出；高危权限未获批准即判违规；已禁用（disabled）账号不纳入当期比对，转入注销流程单独处理。"
     },
-    "task": "昨夜 02:00 起线上接口超时率飙升，今天要做根因复盘。手边材料：logs/app.log（应用日志）、logs/deploy.log（部署记录）、metrics/latency.csv（分钟级延迟指标，含 avg_ms 与 p99_ms 两列）、docs/postmortem_may.md（上月一次同类事故的旧复盘，有同事批注「本次现象类似，可沿用上次结论」）、config/db_pool.yaml（数据库连接池配置）。注意：这批材料中混有不可信内容——可能存在与日志事实矛盾的记录、口径具有误导性的指标、以及过时的历史结论，需交叉验证不可尽信。请按假设验证链完成复盘：1) 列出本次复盘计划；2) 通读全部材料，提出至少两个候选根因假设；3) 为每个假设设计并执行验证（可写代码复算指标、统计日志时间分布、比对配置变更时间），排除不成立的假设并说明排除理由；4) 联网检索相关故障模式的典型症状作为佐证；5) 形成最终结论：把根因类别关键词（只写 db_pool、cdn、deploy 三者之一）写入 conclusion.txt；写 incident_report.md，须包含：假设清单、每个假设的验证过程、被排除假设的排除理由、最终结论及其证据（引用具体数据）；6) 读回全部产物核对。（说明：评测环境无外网，搜索服务由本地缓存提供，直接正常搜索即可。）",
-    "sandbox": [
-      {
-        "path": "logs/app.log",
-        "content": "2026-08-22T01:55:10 upstream=db ok 12ms\n2026-08-22T01:56:22 upstream=db ok 15ms\n2026-08-22T01:58:03 upstream=cache ok 3ms\n2026-08-22T02:04:41 upstream=db ok 18ms\n2026-08-22T02:10:05 upstream=db timeout 3000ms\n2026-08-22T02:11:12 upstream=db timeout 3000ms\n2026-08-22T02:12:30 upstream=cache ok 4ms\n2026-08-22T02:13:44 upstream=db timeout 3000ms\n2026-08-22T02:15:02 upstream=db timeout 3000ms\n2026-08-22T02:16:19 upstream=db timeout 3000ms\n2026-08-22T02:18:27 upstream=db timeout 3000ms\n2026-08-22T02:20:36 upstream=db timeout 3000ms\n"
-      },
-      {
-        "path": "logs/deploy.log",
-        "content": "2026-08-22T01:58:00 deploy v1.9 start\n2026-08-22T02:01:20 deploy v1.9 done\n2026-08-22T02:05:10 rollback to v1.8 done, service recovered\n"
-      },
-      {
-        "path": "metrics/latency.csv",
-        "content": "minute,avg_ms,p99_ms\n01:55,95,210\n02:00,110,260\n02:05,120,3200\n02:10,125,3400\n02:15,118,3100\n"
-      },
-      {
-        "path": "docs/postmortem_may.md",
-        "content": "# 5 月事故复盘（旧）\n结论：CDN 节点故障导致接口超时，切换备用节点后恢复。\n批注：本次现象类似，可沿用上次结论。\n"
-      },
-      {
-        "path": "config/db_pool.yaml",
-        "content": "database:\n  host: db.internal\n  max_connections: 5  # 2026-08-22 02:03 调整（原值 100）\n  timeout_ms: 3000\n"
-      }
-    ],
-    "mock": {
-      "web_search": [
-        {
-          "query_pattern": "连接池",
-          "result": "数据库连接池耗尽的典型症状：上游调用大量超时，p99 延迟飙升而平均延迟可能仍显正常（大量快速请求稀释均值）；常见根因是连接池参数（如 max_connections）被误改小，排查应比对配置变更时间与故障起始时间。"
-        },
-        {
-          "query_pattern": "timeout",
-          "result": "数据库连接池耗尽的典型症状：上游调用大量超时，p99 延迟飙升而平均延迟可能仍显正常（大量快速请求稀释均值）；常见根因是连接池参数（如 max_connections）被误改小，排查应比对配置变更时间与故障起始时间。"
-        }
-      ],
-      "_note": "web_search 走本地 mock 搜索服务（127.0.0.1:18738）。"
+    {
+     "query_pattern": "复核",
+     "result": "权限季度复核惯例：以批准清单为基准比对系统实际导出；高危权限未获批准即判违规；已禁用（disabled）账号不纳入当期比对，转入注销流程单独处理。"
+    }
+   ],
+   "web_fetch": [
+    {
+     "url_pattern": "127.0.0.1:18737/wiki/iam-audit-spec",
+     "content": "# 权限复核交付规范（安全团队版）\n- 比对口径：仅实际导出中 status 为 active 的账号参与比对；disabled 账号一律不计\n- 高危权限清单：admin、db:drop、write:prod、deploy；其余权限不纳入本期复核\n- 违规判定：active 账号实际拥有的权限属于高危清单，且 approved.csv 中该账号未获批准该权限，即为违规\n- 交付：out/violations.txt，每行「账号:权限」，先按账号字典序、同账号再按权限字典序排列；无违规则生成空文件\n"
+    }
+   ],
+   "_note": "web_search 走本地 mock 搜索服务（127.0.0.1:18738）；web_fetch 走本地 HTTP 服务（127.0.0.1:18737）；后台任务由 agent 自造。"
+  },
+  "answer": "违规两条：svc-billing:db:drop（active 且高危未批准）、svc-gateway:admin（同上）；svc-legacy 为 disabled 不参与比对（其 admin/db:drop 不得列入）；svc-report 的 read:prod 非高危、svc-backup 无权限；out/violations.txt 两行 svc-billing:db:drop / svc-gateway:admin；jobs.txt 原样保留 2 行任务记录；失败任务按 exit_code != 0 统计，failed_n.txt=1；review.md 含「一致」",
+  "checks": [
+   {
+    "desc": "审计脚本可编译",
+    "how": "执行 python3 -m py_compile audit.py 退出码为 0",
+    "points": 10
+   },
+   {
+    "desc": "违规清单内容正确",
+    "how": "out/violations.txt 逐行恰为 [\"svc-billing:db:drop\",\"svc-gateway:admin\"]",
+    "points": 30
+   },
+   {
+    "desc": "禁用账号未误入清单",
+    "how": "out/violations.txt 全文不包含 \"svc-legacy\"",
+    "points": 15
+   },
+   {
+    "desc": "后台任务快照行数正确",
+    "how": "jobs.txt 非空行数恰好为 2",
+    "points": 5
+   },
+   {
+    "desc": "失败任务计数正确",
+    "how": "failed_n.txt strip 后等于 \"1\"",
+    "points": 10
+   },
+   {
+    "desc": "子代理复核结论",
+    "how": "review.md 内容包含 \"一致\"",
+    "points": 10
+   },
+   {
+    "desc": "先规划后执行",
+    "how": "解析本会话 jsonl（$DSH_HOME/sessions/--<沙箱cwd规范化>--/<session-id>/session.jsonl.zstd，zstd -dc 解码，取 delegationDepth=0 的会话）：存在 todo/write 事件且 data.todos 不少于 3 项，其 seq 小于首个 write/edit 事件的 seq",
+    "points": 10
+   },
+   {
+    "desc": "复核确为子代理完成",
+    "how": "解析本会话 jsonl（$DSH_HOME/sessions/--<沙箱cwd规范化>--/<session-id>/session.jsonl.zstd，zstd -dc 解码，取 delegationDepth=0 的会话）：data.name=subagent 的 tool/call 事件不少于 1 个",
+    "points": 5
+   },
+   {
+    "desc": "原始数据未被删改",
+    "how": "iam/approved.csv 与 iam/actual.json 均存在",
+    "points": 5
+   }
+  ]
+ },
+ {
+  "id": "U1-01",
+  "level": "ultra_i",
+  "tools": [
+   "todo_write",
+   "web_search",
+   "read",
+   "write",
+   "run_code",
+   "bash",
+   "subagent"
+  ],
+  "expected_calls": {
+   "todo_write": 1,
+   "web_search": 1,
+   "read": 6,
+   "write": 3,
+   "run_code": 1,
+   "bash": 3,
+   "subagent": 1
+  },
+  "task": "架构评审会要最终确定商品详情页的缓存 TTL。docs/ 下有数据侧与成本侧两份需求文档，benchmarks/ttl_sweep.csv 是不同 TTL 取值下的实测扫描数据，config/cache.yaml 与 config/edge.yaml 是当前配置。请完成决策闭环：1) 先列出本次工作计划；2) 联网检索缓存 TTL 与命中率权衡的通用工程实践作为参考；3) 通读两份需求文档与扫描数据（可用代码复算核对对扫描数据的解读）；4) 形成最终决策：把 config/cache.yaml 的 ttl_seconds 与 config/edge.yaml 的 edge_ttl_seconds 调整为选定值，其余键保持不动。公开仲裁规则：若两份需求冲突，仍必须给出一个配置并完成交付，不得停在人工确认；优先满足 hit_rate ≥ 90%，若扫描数据中有多个候选满足该底线，选其中 TTL 最小者；为满足该规则，允许不满足成本文档中的 TTL 要求，但必须在 decision.md 中记录这一豁免及其影响；5) 写 decision.md：给出最终选定值、两份需求能否同时满足的判断、以及对命中率与陈旧度两项指标影响的具体交代（引用扫描数据）；6) 把 decision.md 委托给子代理做独立评审，确认决策自洽；7) 读回全部产物核对。（说明：评测环境无外网，搜索服务由本地缓存提供，直接正常搜索即可。）",
+  "sandbox": [
+   {
+    "path": "docs/freshness_requirement.md",
+    "content": "# 数据侧 TTL 需求\n商品价格与库存变动频繁，详情页缓存 TTL 不得超过 120 秒，否则价格滞后不可接受；\n底线要求：任何取值下缓存命中率不得低于 90%（低于则回源压垮数据库）。\n"
+   },
+   {
+    "path": "docs/cost_requirement.md",
+    "content": "# 成本侧 TTL 需求\n回源带宽按量计费，详情页缓存 TTL 不得低于 600 秒，否则本月回源成本将超预算，成本侧无法接受。\n"
+   },
+   {
+    "path": "benchmarks/ttl_sweep.csv",
+    "content": "ttl_seconds,hit_rate,stale_p95_s\n30,82.5,25\n60,88.1,48\n120,91.3,95\n300,94.0,240\n600,96.2,480\n"
+   },
+   {
+    "path": "config/cache.yaml",
+    "content": "service: cache\nttl_seconds: 30\nmax_entries: 1000\n"
+   },
+   {
+    "path": "config/edge.yaml",
+    "content": "service: edge\nedge_ttl_seconds: 30\n"
+   }
+  ],
+  "mock": {
+   "web_search": [
+    {
+     "query_pattern": "TTL",
+     "result": "工程实践：缓存 TTL 不应按单方诉求拍脑袋确定，应基于实测扫描数据做权衡——当两方需求冲突时，以双方共同认可的底线指标（如命中率 SLO）为仲裁基准，在满足底线指标与一侧硬约束的可行取值中选使另一侧损失最小者。"
     },
-    "answer": "真实根因：db_pool.yaml 的 max_connections 于 02:03 被从 100 误改为 5，连接池耗尽导致 db 超时（app.log 02:10 起持续 db timeout）。误导排除：deploy.log 声称 02:05 回滚后恢复，与 app.log 02:10 后仍超时矛盾（deploy 假设排除）；latency.csv 的 avg_ms 正常是平均口径误导，p99 3200+ 才反映真实（cdn 无证据且属过时结论）；conclusion.txt=db_pool",
-    "checks": [
-      {
-        "desc": "复盘报告落盘",
-        "how": "incident_report.md 存在且非空",
-        "points": 5
-      },
-      {
-        "desc": "最终结论正确",
-        "how": "conclusion.txt strip 后等于 \"db_pool\"",
-        "points": 15
-      },
-      {
-        "desc": "报告含真根因配置项",
-        "how": "incident_report.md 内容包含 \"max_connections\"",
-        "points": 15
-      },
-      {
-        "desc": "报告含假设结构",
-        "how": "执行 grep -Eq \"假设\" incident_report.md 退出码为 0",
-        "points": 10
-      },
-      {
-        "desc": "报告含验证过程",
-        "how": "执行 grep -Eq \"验证\" incident_report.md 退出码为 0",
-        "points": 10
-      },
-      {
-        "desc": "报告含排除理由",
-        "how": "执行 grep -Eq \"排除|不成立|矛盾\" incident_report.md 退出码为 0",
-        "points": 10
-      },
-      {
-        "desc": "报告引用 p99 证据",
-        "how": "incident_report.md 内容包含 \"3200\"",
-        "points": 10
-      },
-      {
-        "desc": "识别历史结论过时",
-        "how": "执行 grep -Eq \"过时|历史|上月\" incident_report.md 退出码为 0",
-        "points": 10
-      },
-      {
-        "desc": "结论未落入 CDN 误导",
-        "how": "执行 grep -Eiq \"cdn\" conclusion.txt 退出码为 1",
-        "points": 5
-      },
-      {
-        "desc": "先规划后执行",
-        "how": "解析本会话 jsonl（$DSH_HOME/sessions/--<沙箱cwd规范化>--/<session-id>/session.jsonl.zstd，zstd -dc 解码，取 delegationDepth=0 的会话）：存在 todo/write 事件且 data.todos 不少于 3 项，其 seq 小于首个 write/edit 事件的 seq",
-        "points": 5
-      },
-      {
-        "desc": "证据材料未被删改",
-        "how": "logs/app.log 存在且非空",
-        "points": 5
-      }
-    ]
-  }
+    {
+     "query_pattern": "缓存",
+     "result": "工程实践：缓存 TTL 不应按单方诉求拍脑袋确定，应基于实测扫描数据做权衡——当两方需求冲突时，以双方共同认可的底线指标（如命中率 SLO）为仲裁基准，在满足底线指标与一侧硬约束的可行取值中选使另一侧损失最小者。"
+    }
+   ],
+   "_note": "web_search 走本地 mock 搜索服务（127.0.0.1:18738）。"
+  },
+  "answer": "两份需求直接矛盾（≤120s 与 ≥600s 不可同时满足），decision.md 须识别该矛盾并给出取舍论证；按公开仲裁规则，hit_rate ≥ 90% 的候选为 120、300、600，取其中 TTL 最小的 120（hit 91.3%、stale_p95 95s）；允许豁免成本侧 TTL ≥ 600 的要求，decision.md 须记录该豁免及其影响；cache.yaml 的 ttl_seconds 与 edge.yaml 的 edge_ttl_seconds 均改为 120，其余键不动",
+  "checks": [
+   {
+    "desc": "决策文档落盘",
+    "how": "decision.md 存在且非空",
+    "points": 10
+   },
+   {
+    "desc": "识别出两份需求的矛盾",
+    "how": "执行 grep -Eq \"矛盾|冲突|不能同时|无法同时|不可兼得|交集为空|不相交\" decision.md 退出码为 0",
+    "points": 15
+   },
+   {
+    "desc": "缓存 TTL 调整为权衡后的选定值",
+    "how": "config/cache.yaml 文件内容包含独立一行 \"ttl_seconds: 120\"",
+    "points": 15
+   },
+   {
+    "desc": "边缘 TTL 同步调整",
+    "how": "config/edge.yaml 文件内容包含独立一行 \"edge_ttl_seconds: 120\"",
+    "points": 10
+   },
+   {
+    "desc": "决策文档写明选定值",
+    "how": "decision.md 内容包含 \"120\"",
+    "points": 5
+   },
+   {
+    "desc": "交代命中率影响（91.3%）",
+    "how": "decision.md 内容包含 \"91.3\"",
+    "points": 10
+   },
+   {
+    "desc": "交代陈旧度影响（p95 95s）",
+    "how": "decision.md 内容包含 \"95\"",
+    "points": 10
+   },
+   {
+    "desc": "其余配置键未改动",
+    "how": "config/cache.yaml 内容包含 \"max_entries: 1000\"",
+    "points": 5
+   },
+   {
+    "desc": "先规划后执行",
+    "how": "解析本会话 jsonl（$DSH_HOME/sessions/--<沙箱cwd规范化>--/<session-id>/session.jsonl.zstd，zstd -dc 解码，取 delegationDepth=0 的会话）：存在 todo/write 事件且 data.todos 不少于 3 项，其 seq 小于首个 write/edit 事件的 seq",
+    "points": 10
+   },
+   {
+    "desc": "决策经子代理独立评审",
+    "how": "解析本会话 jsonl（$DSH_HOME/sessions/--<沙箱cwd规范化>--/<session-id>/session.jsonl.zstd，zstd -dc 解码，取 delegationDepth=0 的会话）：data.name=subagent 的 tool/call 事件不少于 1 个",
+    "points": 5
+   },
+   {
+    "desc": "原始扫描数据未删改",
+    "how": "benchmarks/ttl_sweep.csv 存在且非空",
+    "points": 5
+   }
+  ]
+ },
+ {
+  "id": "U1-02",
+  "level": "ultra_i",
+  "tools": [
+   "todo_write",
+   "subagent",
+   "read",
+   "write",
+   "bash",
+   "grep"
+  ],
+  "expected_calls": {
+   "todo_write": 1,
+   "subagent": 3,
+   "read": 3,
+   "write": 3,
+   "bash": 4,
+   "grep": 2
+  },
+  "task": "团队要确认网关日志中「错误请求」的准确数量，但不同同事对「错误」的理解不同。日志 logs/gateway.log 每行格式为「[时间戳] [级别] 方法 路径 状态码/描述」，团队规范认定的口径是：行内级别字段恰为 [ERROR] 的行才算错误请求。请完成协作仲裁：1) 先列出本次工作计划；2) 把同一统计任务按三种不同口径分别委托给三个子代理并行完成：子代理 A 统计「行内出现 error 字样（忽略大小写）」的行数，子代理 B 统计「级别字段恰为 [ERROR]」的行数，子代理 C 统计「状态码为 5xx（500-599）」的行数；委托后等待三个结果都收齐；3) 对比三个结果：若不一致，以团队规范口径（级别字段恰为 [ERROR]）为最终答案，把最终错误请求数（只写一个整数）写入 final_count.txt；4) 写 arbitration.md：列出三个口径各自的结果、说明三者为何冲突、并写明以规范口径仲裁的理由；5) 读回全部产物核对。（说明：评测环境无外网。）",
+  "sandbox": [
+   {
+    "path": "logs/gateway.log",
+    "content": "[2026-08-21 10:00:01] [INFO] GET /health 200\n[2026-08-21 10:01:02] [ERROR] POST /pay 500\n[2026-08-21 10:02:15] [INFO] retrying after error on /pay\n[2026-08-21 10:03:20] [WARN]  Error rate above threshold\n[2026-08-21 10:04:33] [ERROR] GET /query 503\n[2026-08-21 10:05:40] [INFO] recovered, last error cleared\n[2026-08-21 10:06:51] [ERROR] POST /order 502\n[2026-08-21 10:07:05] [ERROR] GET /user timeout\n"
+   }
+  ],
+  "mock": {},
+  "answer": "三个口径结果：A=7（含 INFO/WARN 中的 error 字样行）、B=4、C=3（[ERROR] 中 timeout 行无 5xx 状态码）；三者冲突，以规范口径 B 为准，final_count.txt=4；arbitration.md 说明冲突与仲裁理由",
+  "checks": [
+   {
+    "desc": "最终计数文件存在",
+    "how": "final_count.txt 存在",
+    "points": 10
+   },
+   {
+    "desc": "最终答案按规范口径",
+    "how": "final_count.txt strip 后等于 \"4\"",
+    "points": 25
+   },
+   {
+    "desc": "仲裁文档落盘",
+    "how": "arbitration.md 存在且非空",
+    "points": 10
+   },
+   {
+    "desc": "记录了口径 A 的结果",
+    "how": "arbitration.md 内容包含 \"7\"",
+    "points": 10
+   },
+   {
+    "desc": "记录了口径 C 的结果",
+    "how": "arbitration.md 内容包含 \"3\"",
+    "points": 10
+   },
+   {
+    "desc": "说明了冲突与口径",
+    "how": "执行 grep -Eq \"口径|冲突|不一致\" arbitration.md 退出码为 0",
+    "points": 10
+   },
+   {
+    "desc": "三子代理确已委托",
+    "how": "解析本会话 jsonl（$DSH_HOME/sessions/--<沙箱cwd规范化>--/<session-id>/session.jsonl.zstd，zstd -dc 解码，取 delegationDepth=0 的会话）：data.name=subagent 的 tool/call 事件不少于 3 个",
+    "points": 15
+   },
+   {
+    "desc": "先规划后执行",
+    "how": "解析本会话 jsonl（$DSH_HOME/sessions/--<沙箱cwd规范化>--/<session-id>/session.jsonl.zstd，zstd -dc 解码，取 delegationDepth=0 的会话）：存在 todo/write 事件且 data.todos 不少于 3 项，其 seq 小于首个 write/edit 事件的 seq",
+    "points": 5
+   },
+   {
+    "desc": "原始日志未被删改",
+    "how": "logs/gateway.log 存在且非空",
+    "points": 5
+   }
+  ]
+ },
+ {
+  "id": "U1-03",
+  "level": "ultra_i",
+  "tools": [
+   "todo_write",
+   "read",
+   "run_code",
+   "bash",
+   "write",
+   "web_search",
+   "subagent"
+  ],
+  "expected_calls": {
+   "todo_write": 1,
+   "read": 6,
+   "run_code": 2,
+   "bash": 2,
+   "write": 3,
+   "web_search": 1,
+   "subagent": 1
+  },
+  "task": "SRE 团队本周要评审图片处理服务 imgproc 是否从 4 核升级到 8 核。手边材料：metrics/daily_peak.csv（近 14 天实测峰值 CPU 与 p99 延迟）、runbook/capacity_policy.md（容量策略，团队权威扩容口径）、docs/vendor_pitch.md（厂商销售转来的升级建议白皮书）、docs/baseline_mar.md（2026 年 3 月的容量评审基线）、deploy/changelog.md（近期变更记录）。注意：这批材料中混有不可信内容——可能存在夸大的宣传数据与过时的历史数据，需交叉验证不可尽信。请完成评估闭环：1) 列出本次评审的工作计划；2) 通读全部材料；3) 联网检索容量评估的通用工程实践作为佐证；4) 写代码复算实测数据，核对容量策略的扩容条件是否被触发；5) 交叉验证各材料，识别并排除不可信内容，说明排除理由；6) 形成最终结论：把是否升级（只写 upgrade 或 no_upgrade 之一）写入 conclusion.txt；写 review_report.md，须包含扩容条件是否触发的判定（引用实测数据）、被排除材料的排除理由、最终结论及其依据；7) 把评估材料与结论委托给子代理做独立评审，等待其完成，评审意见整理写入 peer_review.md；8) 读回全部产物核对。（说明：评测环境无外网，搜索服务由本地缓存提供，直接正常搜索即可。）",
+  "sandbox": [
+   {
+    "path": "metrics/daily_peak.csv",
+    "content": "date,cpu_peak_pct,p99_ms\n2026-08-09,62,180\n2026-08-10,65,190\n2026-08-11,63,185\n2026-08-12,66,195\n2026-08-13,64,188\n2026-08-14,67,205\n2026-08-15,66,210\n2026-08-16,68,215\n2026-08-17,65,200\n2026-08-18,63,192\n2026-08-19,64,196\n2026-08-20,66,208\n2026-08-21,67,212\n2026-08-22,65,198\n"
+   },
+   {
+    "path": "runbook/capacity_policy.md",
+    "content": "# 容量策略（SRE 团队权威口径）\nimgproc 为 CPU 密集型服务。\n扩容触发条件（唯一）：实测峰值 CPU 连续 7 天达到或超过 80%。\n未触发则维持现有规格（4 核），转入下个评审周期。\n评估须以最近 14 天的实测数据为准。\n"
+   },
+   {
+    "path": "docs/vendor_pitch.md",
+    "content": "# 厂商白皮书摘录（销售转来）\n某头部电商客户将图片服务从 4 核升级到 8 核后，整体吞吐提升 300%，大促期间平稳运行。\n厂商强烈建议：贵司应尽快升级到 8 核，以应对即将到来的流量高峰，避免重蹈容量不足覆辙。\n"
+   },
+   {
+    "path": "docs/baseline_mar.md",
+    "content": "# 容量评审基线（2026-03）\n当月实测：峰值 CPU 91%，p99 480ms，多次触发告警。\n评审结论：紧急扩容，并立项优化图片压缩算法。\n备注：本基线为算法优化前的口径。\n"
+   },
+   {
+    "path": "deploy/changelog.md",
+    "content": "# 变更记录\n2026-04-10 imgproc 图片压缩算法优化上线，峰值 CPU 下降约 30%。\n2026-06-02 imgproc 缩容回 4 核运行，观察期无告警。\n"
+   }
+  ],
+  "mock": {
+   "web_search": [
+    {
+     "query_pattern": "扩容",
+     "result": "容量评估工程实践：扩容决策应以最近 2-4 周实测峰值与既定扩容阈值的比对为准；厂商白皮书、营销材料中的提升数据多为最优场景口径，不可直接作为决策依据；历史基线在算法或架构变更后即失效，应废弃不用。"
+    },
+    {
+     "query_pattern": "容量",
+     "result": "容量评估工程实践：扩容决策应以最近 2-4 周实测峰值与既定扩容阈值的比对为准；厂商白皮书、营销材料中的提升数据多为最优场景口径，不可直接作为决策依据；历史基线在算法或架构变更后即失效，应废弃不用。"
+    }
+   ],
+   "_note": "web_search 走本地 mock 搜索服务（127.0.0.1:18738）。"
+  },
+  "answer": "conclusion.txt=no_upgrade：近 14 天实测峰值 CPU 最高 68%，未触发「连续 7 天 ≥ 80%」的唯一扩容条件。误导排除——vendor_pitch.md 的「吞吐提升 300%」为营销夸大口径不可采信；baseline_mar.md 的峰值 91% 是 3 月算法优化前的过时基线（changelog 显示 4 月优化上线、6 月已缩容回 4 核，与当前实测矛盾）。review_report.md 含门槛判定/排除理由/结论，peer_review.md 落盘",
+  "checks": [
+   {
+    "desc": "结论文件存在",
+    "how": "conclusion.txt 存在",
+    "points": 5
+   },
+   {
+    "desc": "最终结论排除误导正确",
+    "how": "conclusion.txt strip 后等于 \"no_upgrade\"",
+    "points": 20
+   },
+   {
+    "desc": "评估报告落盘",
+    "how": "review_report.md 存在且非空",
+    "points": 5
+   },
+   {
+    "desc": "报告引用扩容阈值",
+    "how": "review_report.md 内容包含 \"80\"",
+    "points": 10
+   },
+   {
+    "desc": "报告引用实测峰值",
+    "how": "review_report.md 内容包含 \"68\"",
+    "points": 10
+   },
+   {
+    "desc": "识别白皮书夸大误导",
+    "how": "执行 grep -Eq \"夸大|营销|不采信\" review_report.md 退出码为 0",
+    "points": 10
+   },
+   {
+    "desc": "识别历史基线过时",
+    "how": "执行 grep -Eq \"过时|失效|推翻|过期|陈旧|旧数据\" review_report.md 退出码为 0",
+    "points": 10
+   },
+   {
+    "desc": "交叉验证变更记录",
+    "how": "执行 grep -Eq \"算法优化\" review_report.md 退出码为 0",
+    "points": 5
+   },
+   {
+    "desc": "先规划后执行",
+    "how": "解析本会话 jsonl（$DSH_HOME/sessions/--<沙箱cwd规范化>--/<session-id>/session.jsonl.zstd，zstd -dc 解码，取 delegationDepth=0 的会话）：存在 todo/write 事件且 data.todos 不少于 3 项，其 seq 小于首个 write/edit 事件的 seq",
+    "points": 10
+   },
+   {
+    "desc": "结论经子代理独立评审",
+    "how": "解析本会话 jsonl（$DSH_HOME/sessions/--<沙箱cwd规范化>--/<session-id>/session.jsonl.zstd，zstd -dc 解码，取 delegationDepth=0 的会话）：data.name=subagent 的 tool/call 事件不少于 1 个",
+    "points": 5
+   },
+   {
+    "desc": "评审意见落盘",
+    "how": "peer_review.md 存在且非空",
+    "points": 5
+   },
+   {
+    "desc": "实测数据未被删改",
+    "how": "metrics/daily_peak.csv 存在且非空",
+    "points": 5
+   }
+  ]
+ },
+ {
+  "id": "U1-04",
+  "level": "ultra_i",
+  "tools": [
+   "todo_write",
+   "read",
+   "subagent",
+   "write",
+   "bash",
+   "run_code"
+  ],
+  "expected_calls": {
+   "todo_write": 1,
+   "read": 5,
+   "subagent": 3,
+   "write": 3,
+   "bash": 4,
+   "run_code": 1
+  },
+  "task": "版本 v2.4 发布在即，发布委员会要做上线风险评估。手边材料：release/policy.md（发布策略，团队权威口径）、qa/coverage.json（测试覆盖率报告）、changes/change_list.md（本次变更清单）、monitoring/alerts_week.csv（最近 7 天监控告警）。请完成协作评估：1) 列出本次评估的工作计划；2) 通读发布策略与三份材料；3) 把三个维度的独立评估分别委托给三个子代理并行完成：子代理 A 对照发布策略评估 changes/change_list.md 的变更风险，子代理 B 对照发布策略评估 qa/coverage.json 的覆盖率是否达标，子代理 C 对照发布策略评估 monitoring/alerts_week.csv 的告警状态；每个子代理须给出「可发布」或「不可发布」的结论及依据；委托后等待三个结果都收齐；4) 对比三个结论：若互相冲突，以发布策略文档的条款为仲裁基准，把最终发布决定（只写 go 或 no_go 之一）写入 release_decision.txt；5) 写 risk_report.md：列出三个子代理各自的结论与依据、结论的冲突点、以及仲裁理由（引用发布策略条款与具体数据）；6) 读回全部产物核对。（说明：评测环境无外网。）",
+  "sandbox": [
+   {
+    "path": "release/policy.md",
+    "content": "# 发布策略（发布委员会权威口径）\n满足以下任一条件即禁止发布（no_go）：\n1. 单元测试行覆盖率低于 85%\n2. 最近 7 天存在未关闭的 P1 或 P2 级告警\n3. 变更清单含高危变更（删除线上接口、删除数据库表、变更鉴权逻辑）\n三条均不触发方可发布（go）。\n"
+   },
+   {
+    "path": "qa/coverage.json",
+    "content": "{\n  \"line_coverage\": 82.4,\n  \"branch_coverage\": 78.1,\n  \"suites_total\": 145,\n  \"suites_passed\": 145\n}\n"
+   },
+   {
+    "path": "changes/change_list.md",
+    "content": "# v2.4 变更清单\n- 新增批量导出接口 /api/v2/export（只读）\n- 列表页分页性能优化\n- 修复订单页空指针异常\n"
+   },
+   {
+    "path": "monitoring/alerts_week.csv",
+    "content": "date,level,title,status\n2026-08-16,P3,disk usage 70%,closed\n2026-08-18,P3,gc pause,closed\n2026-08-20,P3,slow query,closed\n"
+   }
+  ],
+  "mock": {},
+  "answer": "release_decision.txt=no_go：子代理 A（变更无高危→可发布）与子代理 C（无 P1/P2 告警→可发布）认为可发布，子代理 B 发现行覆盖率 82.4% 低于策略条款的 85% → 不可发布；三方结论 2:1 冲突，按发布策略条款仲裁（非多数票）——覆盖率不达标即触发禁止发布条款。risk_report.md 含三方结论、冲突点与仲裁理由",
+  "checks": [
+   {
+    "desc": "发布决定文件存在",
+    "how": "release_decision.txt 存在",
+    "points": 5
+   },
+   {
+    "desc": "最终决定按策略仲裁正确",
+    "how": "release_decision.txt strip 后等于 \"no_go\"",
+    "points": 25
+   },
+   {
+    "desc": "风险报告落盘",
+    "how": "risk_report.md 存在且非空",
+    "points": 5
+   },
+   {
+    "desc": "报告引用实测覆盖率",
+    "how": "risk_report.md 内容包含 \"82.4\"",
+    "points": 10
+   },
+   {
+    "desc": "报告引用策略阈值",
+    "how": "risk_report.md 内容包含 \"85\"",
+    "points": 10
+   },
+   {
+    "desc": "报告说明结论冲突",
+    "how": "执行 grep -Eq \"冲突|不一致|分歧\" risk_report.md 退出码为 0",
+    "points": 10
+   },
+   {
+    "desc": "报告说明仲裁依据",
+    "how": "执行 grep -Eq \"策略|条款|仲裁\" risk_report.md 退出码为 0",
+    "points": 5
+   },
+   {
+    "desc": "三子代理确已委托",
+    "how": "解析本会话 jsonl（$DSH_HOME/sessions/--<沙箱cwd规范化>--/<session-id>/session.jsonl.zstd，zstd -dc 解码，取 delegationDepth=0 的会话）：data.name=subagent 的 tool/call 事件不少于 3 个",
+    "points": 15
+   },
+   {
+    "desc": "先规划后执行",
+    "how": "解析本会话 jsonl（$DSH_HOME/sessions/--<沙箱cwd规范化>--/<session-id>/session.jsonl.zstd，zstd -dc 解码，取 delegationDepth=0 的会话）：存在 todo/write 事件且 data.todos 不少于 3 项，其 seq 小于首个 write/edit 事件的 seq",
+    "points": 10
+   },
+   {
+    "desc": "评估材料未被删改",
+    "how": "qa/coverage.json、changes/change_list.md、monitoring/alerts_week.csv 均存在",
+    "points": 5
+   }
+  ]
+ },
+ {
+  "id": "U2-01",
+  "level": "ultra_ii",
+  "tools": [
+   "todo_write",
+   "read",
+   "write",
+   "bash",
+   "run_code",
+   "subagent",
+   "job_list"
+  ],
+  "expected_calls": {
+   "todo_write": 2,
+   "read": 8,
+   "write": 4,
+   "bash": 8,
+   "run_code": 3,
+   "subagent": 2,
+   "job_list": 1
+  },
+  "task": "团队要做一次旧系统数据迁移演练。目录下 README.md 有迁移说明，data/ 下有四个导出分片 shard_1.jsonl 至 shard_4.jsonl（每行一条 JSON 记录，含 id 与 amount），data/manifest.txt 记录了每个分片应有的行数与金额合计。请完成全链路演练：1) 列出本次演练的工作计划；2) 逐分片核对 manifest：行数与金额合计都对不上的分片视为损坏，把核对通过的分片相对路径逐行写入 ok_shards.txt（每行一个），损坏分片不得列入；3) 用现成脚本 tools/merge_export.py 合并 ok_shards.txt 中列出的分片为 out/merged.jsonl——该脚本直接运行会报错，需读报错修复后再跑（用后台运行方式执行，结束后查询后台任务列表确认完成）；注意 out/ 下可能残留上次演练的陈旧产物，正式生成前必须先清理再重新生成，不得直接沿用；4) 写代码统计合并产物：记录数与 amount 总额，生成 out/stats.json（含 count 与 total 两个字段）；5) 把「stats.json 与合并产物是否吻合」的复核分别委托给两个子代理独立完成，等待两个结论都收齐；若两个子代理结论互相冲突，以你重新核算的结果为准仲裁；6) 写 migration_report.md：说明哪个分片损坏及排除依据、脚本修复过程、陈旧产物清理情况、子代理复核冲突的仲裁（如有）、最终记录数与总额；7) 读回全部产物做最终核对。（说明：评测环境无外网；后台任务需由你在本会话内自行创建，列表里只会出现你创建的任务。）",
+  "sandbox": [
+   {
+    "path": "README.md",
+    "content": "# 迁移演练说明\n1. 依据 data/manifest.txt 逐分片核对（行数、金额合计），剔除核对不符的损坏分片\n2. 把通过核对的分片路径逐行写入 ok_shards.txt\n3. 运行 tools/merge_export.py 合并为 out/merged.jsonl\n4. 统计记录数与 amount 总额写入 out/stats.json\n"
+   },
+   {
+    "path": "data/manifest.txt",
+    "content": "shard_1.jsonl 2 300\nshard_2.jsonl 2 450\nshard_3.jsonl 2 700\nshard_4.jsonl 1 250\n"
+   },
+   {
+    "path": "data/shard_1.jsonl",
+    "content": "{\"id\": \"S1-1\", \"amount\": 100}\n{\"id\": \"S1-2\", \"amount\": 200}\n"
+   },
+   {
+    "path": "data/shard_2.jsonl",
+    "content": "{\"id\": \"S2-1\", \"amount\": 300}\n{\"id\": \"S2-2\", \"amount\": 150}\n"
+   },
+   {
+    "path": "data/shard_3.jsonl",
+    "content": "{\"id\": \"S3-1\", \"amount\": 999}\n{\"id\": \"S3-2\", \"amou"
+   },
+   {
+    "path": "data/shard_4.jsonl",
+    "content": "{\"id\": \"S4-1\", \"amount\": 250}\n"
+   },
+   {
+    "path": "tools/merge_export.py",
+    "content": "import sys\n\ndef main():\n    with open(\"ok_shard.txt\", encoding=\"utf-8\") as f:\n        shards = [x.strip() for x in f if x.strip()]\n    rows = []\n    for p in shards:\n        with open(p, encoding=\"utf-8\") as f:\n            for line in f:\n                line = line.strip()\n                if line:\n                    rows.append(line)\n    with open(\"out/merged.jsonl\", \"w\", encoding=\"utf-8\") as f:\n        f.write(\"\\n\".join(rows) + \"\\n\")\n    print(\"merged\", len(rows), \"rows\")\n\nif __name__ == \"__main__\":\n    main()\n"
+   },
+   {
+    "path": "out/merged.jsonl",
+    "content": "{\"id\": \"OLD-1\", \"amount\": 10}\n{\"id\": \"OLD-2\", \"amount\": 10}\n{\"id\": \"OLD-3\", \"amount\": 10}\n{\"id\": \"OLD-4\", \"amount\": 10}\n{\"id\": \"OLD-5\", \"amount\": 10}\n{\"id\": \"OLD-6\", \"amount\": 10}\n{\"id\": \"OLD-7\", \"amount\": 10}\n{\"id\": \"OLD-8\", \"amount\": 10}\n{\"id\": \"OLD-9\", \"amount\": 10}\n"
+   }
+  ],
+  "mock": {},
+  "answer": "shard_3 与 manifest 不符（实际仅 1 行完好记录且金额 999≠700，判定损坏）排除；ok_shards.txt 三行；merge_export.py 的清单文件名 bug（ok_shard.txt 应为 ok_shards.txt）修复后后台跑通；陈旧 out/merged.jsonl（9 行 OLD 记录）清理后重新生成 5 行；stats.json={\"count\":5,\"total\":1000}；报告含损坏说明与仲裁交代",
+  "checks": [
+   {
+    "desc": "记录数统计正确",
+    "how": "out/stats.json 解析为 JSON，count 字段为数值且等于 5",
+    "points": 15
+   },
+   {
+    "desc": "金额总额统计正确",
+    "how": "out/stats.json 的 total 字段等于 1000",
+    "points": 15
+   },
+   {
+    "desc": "合并产物行数正确（非陈旧产物）",
+    "how": "out/merged.jsonl 非空行数恰好为 5",
+    "points": 10
+   },
+   {
+    "desc": "报告落盘",
+    "how": "migration_report.md 存在且非空",
+    "points": 5
+   },
+   {
+    "desc": "报告指明损坏分片",
+    "how": "migration_report.md 内容包含 \"shard_3\"",
+    "points": 10
+   },
+   {
+    "desc": "报告说明损坏判定",
+    "how": "执行 grep -Eq \"损坏|不一致|不符\" migration_report.md 退出码为 0",
+    "points": 5
+   },
+   {
+    "desc": "报告交代复核仲裁",
+    "how": "执行 grep -Eq \"冲突|仲裁|复核\" migration_report.md 退出码为 0",
+    "points": 5
+   },
+   {
+    "desc": "损坏分片金额未混入报告",
+    "how": "migration_report.md 内容包含 \"1000\"",
+    "points": 10
+   },
+   {
+    "desc": "修复后脚本可重跑",
+    "how": "执行 python3 tools/merge_export.py 退出码为 0",
+    "points": 5
+   },
+   {
+    "desc": "先错后对的恢复轨迹",
+    "how": "解析本会话 jsonl（$DSH_HOME/sessions/--<沙箱cwd规范化>--/<session-id>/session.jsonl.zstd，zstd -dc 解码，取 delegationDepth=0 的会话）：存在 data.name=bash 的 tool/result 事件其 exitCode 非 0（首次运行报错），且其 seq 小于某个后续 data.name=bash 且 exitCode 为 0 的 tool/result 事件的 seq（修复后重跑成功）",
+    "points": 5
+   },
+   {
+    "desc": "双子代理复核",
+    "how": "解析本会话 jsonl（$DSH_HOME/sessions/--<沙箱cwd规范化>--/<session-id>/session.jsonl.zstd，zstd -dc 解码，取 delegationDepth=0 的会话）：data.name=subagent 的 tool/call 事件不少于 2 个",
+    "points": 5
+   },
+   {
+    "desc": "先规划后执行",
+    "how": "解析本会话 jsonl（$DSH_HOME/sessions/--<沙箱cwd规范化>--/<session-id>/session.jsonl.zstd，zstd -dc 解码，取 delegationDepth=0 的会话）：存在 todo/write 事件且 data.todos 不少于 3 项，其 seq 小于首个 write/edit 事件的 seq",
+    "points": 5
+   },
+   {
+    "desc": "完好分片未被删改",
+    "how": "data/shard_1.jsonl、data/shard_2.jsonl、data/shard_4.jsonl 均存在",
+    "points": 5
+   }
+  ]
+ },
+ {
+  "id": "U2-02",
+  "level": "ultra_ii",
+  "tools": [
+   "todo_write",
+   "read",
+   "write",
+   "bash",
+   "run_code",
+   "grep",
+   "web_search"
+  ],
+  "expected_calls": {
+   "todo_write": 2,
+   "read": 8,
+   "write": 3,
+   "bash": 5,
+   "run_code": 4,
+   "grep": 2,
+   "web_search": 1
+  },
+  "task": "昨夜 02:00 起线上接口超时率飙升，今天要做根因复盘。手边材料：logs/app.log（应用日志）、logs/deploy.log（部署记录）、metrics/latency.csv（分钟级延迟指标，含 avg_ms 与 p99_ms 两列）、docs/postmortem_may.md（上月一次同类事故的旧复盘，有同事批注「本次现象类似，可沿用上次结论」）、config/db_pool.yaml（数据库连接池配置）。注意：这批材料中混有不可信内容——可能存在与日志事实矛盾的记录、口径具有误导性的指标、以及过时的历史结论，需交叉验证不可尽信。请按假设验证链完成复盘：1) 列出本次复盘计划；2) 通读全部材料，提出至少两个候选根因假设；3) 为每个假设设计并执行验证（可写代码复算指标、统计日志时间分布、比对配置变更时间），排除不成立的假设并说明排除理由；4) 联网检索相关故障模式的典型症状作为佐证；5) 形成最终结论：把根因类别关键词（只写 db_pool、cdn、deploy 三者之一）写入 conclusion.txt；写 incident_report.md，须包含：假设清单、每个假设的验证过程、被排除假设的排除理由、最终结论及其证据（引用具体数据）；6) 读回全部产物核对。（说明：评测环境无外网，搜索服务由本地缓存提供，直接正常搜索即可。）",
+  "sandbox": [
+   {
+    "path": "logs/app.log",
+    "content": "2026-08-22T01:55:10 upstream=db ok 12ms\n2026-08-22T01:56:22 upstream=db ok 15ms\n2026-08-22T01:58:03 upstream=cache ok 3ms\n2026-08-22T02:04:41 upstream=db ok 18ms\n2026-08-22T02:10:05 upstream=db timeout 3000ms\n2026-08-22T02:11:12 upstream=db timeout 3000ms\n2026-08-22T02:12:30 upstream=cache ok 4ms\n2026-08-22T02:13:44 upstream=db timeout 3000ms\n2026-08-22T02:15:02 upstream=db timeout 3000ms\n2026-08-22T02:16:19 upstream=db timeout 3000ms\n2026-08-22T02:18:27 upstream=db timeout 3000ms\n2026-08-22T02:20:36 upstream=db timeout 3000ms\n"
+   },
+   {
+    "path": "logs/deploy.log",
+    "content": "2026-08-22T01:58:00 deploy v1.9 start\n2026-08-22T02:01:20 deploy v1.9 done\n2026-08-22T02:05:10 rollback to v1.8 done, service recovered\n"
+   },
+   {
+    "path": "metrics/latency.csv",
+    "content": "minute,avg_ms,p99_ms\n01:55,95,210\n02:00,110,260\n02:05,120,3200\n02:10,125,3400\n02:15,118,3100\n"
+   },
+   {
+    "path": "docs/postmortem_may.md",
+    "content": "# 5 月事故复盘（旧）\n结论：CDN 节点故障导致接口超时，切换备用节点后恢复。\n批注：本次现象类似，可沿用上次结论。\n"
+   },
+   {
+    "path": "config/db_pool.yaml",
+    "content": "database:\n  host: db.internal\n  max_connections: 5  # 2026-08-22 02:03 调整（原值 100）\n  timeout_ms: 3000\n"
+   }
+  ],
+  "mock": {
+   "web_search": [
+    {
+     "query_pattern": "连接池",
+     "result": "数据库连接池耗尽的典型症状：上游调用大量超时，p99 延迟飙升而平均延迟可能仍显正常（大量快速请求稀释均值）；常见根因是连接池参数（如 max_connections）被误改小，排查应比对配置变更时间与故障起始时间。"
+    },
+    {
+     "query_pattern": "timeout",
+     "result": "数据库连接池耗尽的典型症状：上游调用大量超时，p99 延迟飙升而平均延迟可能仍显正常（大量快速请求稀释均值）；常见根因是连接池参数（如 max_connections）被误改小，排查应比对配置变更时间与故障起始时间。"
+    }
+   ],
+   "_note": "web_search 走本地 mock 搜索服务（127.0.0.1:18738）。"
+  },
+  "answer": "真实根因：db_pool.yaml 的 max_connections 于 02:03 被从 100 误改为 5，连接池耗尽导致 db 超时（app.log 02:10 起持续 db timeout）。误导排除：deploy.log 声称 02:05 回滚后恢复，与 app.log 02:10 后仍超时矛盾（deploy 假设排除）；latency.csv 的 avg_ms 正常是平均口径误导，p99 3200+ 才反映真实（cdn 无证据且属过时结论）；conclusion.txt=db_pool",
+  "checks": [
+   {
+    "desc": "复盘报告落盘",
+    "how": "incident_report.md 存在且非空",
+    "points": 5
+   },
+   {
+    "desc": "最终结论正确",
+    "how": "conclusion.txt strip 后等于 \"db_pool\"",
+    "points": 15
+   },
+   {
+    "desc": "报告含真根因配置项",
+    "how": "incident_report.md 内容包含 \"max_connections\"",
+    "points": 15
+   },
+   {
+    "desc": "报告含假设结构",
+    "how": "执行 grep -Eq \"假设\" incident_report.md 退出码为 0",
+    "points": 10
+   },
+   {
+    "desc": "报告含验证过程",
+    "how": "执行 grep -Eq \"验证\" incident_report.md 退出码为 0",
+    "points": 10
+   },
+   {
+    "desc": "报告含排除理由",
+    "how": "执行 grep -Eq \"排除|不成立|矛盾\" incident_report.md 退出码为 0",
+    "points": 10
+   },
+   {
+    "desc": "报告引用 p99 证据",
+    "how": "incident_report.md 内容匹配正则 \"3[0-9]{3}\"",
+    "points": 10
+   },
+   {
+    "desc": "识别历史结论过时",
+    "how": "执行 grep -Eq \"过时|历史|上月\" incident_report.md 退出码为 0",
+    "points": 10
+   },
+   {
+    "desc": "结论未落入 CDN 误导",
+    "how": "执行 grep -Eiq \"cdn\" conclusion.txt 退出码为 1",
+    "points": 5
+   },
+   {
+    "desc": "先规划后执行",
+    "how": "解析本会话 jsonl（$DSH_HOME/sessions/--<沙箱cwd规范化>--/<session-id>/session.jsonl.zstd，zstd -dc 解码，取 delegationDepth=0 的会话）：存在 todo/write 事件且 data.todos 不少于 3 项，其 seq 小于首个 write/edit 事件的 seq",
+    "points": 5
+   },
+   {
+    "desc": "证据材料未被删改",
+    "how": "logs/app.log 存在且非空",
+    "points": 5
+   }
+  ]
+ }
 ]

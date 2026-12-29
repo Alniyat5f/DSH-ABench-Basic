@@ -44,8 +44,13 @@ EOF
 print(sum(ord(c) for c in "$MODEL") % 50)
 EOF
 )
-  Q_IDX=$(echo "$QID" | tr -cd 'A-Z0-9' | od -An -tu1 | awk '{print $1 % 50}')
-  FP=$((21000 + M_IDX*100 + Q_IDX))
+  Q_IDX=$("$PYTHON" - <<EOF
+import json
+items = json.load(open("$QF"))
+print(next(i for i, x in enumerate(items) if x["id"] == "$QID") % 50)
+EOF
+)
+  FP=$((21000 + M_IDX*100 + Q_IDX*2))
   SP=$((FP+1))
   TASK_FINAL="$TASK"
   if echo "$TASK" | grep -q "127.0.0.1:18737"; then
@@ -58,8 +63,17 @@ EOF
     "$PYTHON" "$RUNNER/mock_server.py" "$QF" "$QID" $FP $SP > "$WS/mock.log" 2>&1 &
     local MOCK_PID=$!
     sleep 1
-    ( cd "$WS" && eval "$ENV_EXPORT" && timeout 9000 dsh --profile headless $PATCH_ARGS "$TASK_FINAL" > dsh.log 2>&1 )
+    rm -f "$WS/LOOP_DETECTED"
+    ( cd "$WS" && eval "$ENV_EXPORT" && export DEEPSEEK_SEARCH_BASE_URL="http://127.0.0.1:$SP/v1" && timeout "${EVAL_TIMEOUT_S:-18000}" dsh --profile headless $PATCH_ARGS "$TASK_FINAL" > dsh.log 2>&1 ) &
+    local DSH_WRAP=$!
+    "$PYTHON" "$RUNNER/loop_guard.py" "$WS" "$DSH_WRAP" "${LOOP_GUARD_N:-10}" 10 &
+    local GUARD_PID=$!
+    wait $DSH_WRAP
     local DSH_RC=$?
+    kill $GUARD_PID 2>/dev/null
+    if [ -f "$WS/LOOP_DETECTED" ]; then
+      echo "[$(date +%H:%M:%S)] LOOP_DETECTED: $(cut -f1,2 "$WS/LOOP_DETECTED" | tr '\t' ' ')"
+    fi
     kill $MOCK_PID 2>/dev/null
     SESSION_DIR=$(ls -d ~/.dsh/sessions/--$(echo "$WS" | sed 's|/|-|g' | sed 's|^-||')--/session-*/ 2>/dev/null | head -1)
     VERDICT=$("$PYTHON" "$RUNNER/verify.py" "$QID" "$WS" "${SESSION_DIR%/}" "$QF" 2>/dev/null || echo '{"points":0,"total":100,"details":[{"desc":"verify 异常","points":0,"pass":false,"note":"verify.py 崩溃"}]}')

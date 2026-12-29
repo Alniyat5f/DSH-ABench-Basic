@@ -53,6 +53,11 @@ class SearchHandler(BaseHTTPRequestHandler):
             for c in (block.get("content") or []):
                 if isinstance(c, dict) and c.get("type") == "tool_use" and c.get("name") == "web_search":
                     query = str(c.get("input", {}).get("query", ""))
+                if isinstance(c, dict) and c.get("type") == "text" and not query:
+                    t = str(c.get("text", ""))
+                    marker = "Perform a web search for the query:"
+                    if marker in t:
+                        query = t.split(marker, 1)[1].strip()
         # 匹配 mock
         result = "（无搜索结果）"
         for entry in self.mock.get("web_search", []):
@@ -64,7 +69,15 @@ class SearchHandler(BaseHTTPRequestHandler):
             "id": "msg_mock",
             "type": "message",
             "role": "assistant",
-            "content": [{"type": "text", "text": result}],
+            "content": [
+                # dsh-web-search-deepseek 只认 web_search_tool_result 块（0.3.0）
+                {"type": "web_search_tool_result", "tool_use_id": "srvtoolu_mock",
+                 "content": [{"type": "web_search_result",
+                              "url": "https://mock.local/" + (query.replace(" ", "_")[:80] or "search"),
+                              "title": query or "mock",
+                              "snippet": result}]},
+                {"type": "text", "text": result},
+            ],
             "stop_reason": "end_turn",
             "usage": {"input_tokens": 10, "output_tokens": 10},
         }).encode("utf-8")
