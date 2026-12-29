@@ -158,7 +158,7 @@ DSH-ABench-Basic/
 ## 已知限制与踩坑规避
 
 - **无外网环境**：所有外部检索与抓取必须配置 `mock`，题目中 URL 端口统一写 `18737` 由脚本动态替换，避免端口错位导致 `web_fetch` 全线失败。
-- **超时与子进程逃逸**：单题超时默认 `18000s`（环境变量 `EVAL_TIMEOUT_S` 可覆盖）；极少数情况下超时后 `node` 子进程逃逸（`timeout` 杀不掉），需手动 kill 让评测脚本继续推进。
+- **超时与子进程逃逸**：单题超时默认 `9000s`（环境变量 `EVAL_TIMEOUT_S` 可覆盖）；极少数情况下超时后 `node` 子进程逃逸（`timeout` 杀不掉），需手动 kill 让评测脚本继续推进。
 - **本地模型 reasoning token 为估算值**：本地适配器未单独上报 `reasoningTokens`，按字符数/3 估算，横向比较时需注意口径差异。
 - **`verify.py` 已知坑（编写 `how` 与维护判定器时规避）**：
   1. `dict.get(key, default)` 的 `default` 会先求值导致异常，应改用 `if/elif`。

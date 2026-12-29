@@ -64,7 +64,7 @@ EOF
     local MOCK_PID=$!
     sleep 1
     rm -f "$WS/LOOP_DETECTED"
-    ( cd "$WS" && eval "$ENV_EXPORT" && export DEEPSEEK_SEARCH_BASE_URL="http://127.0.0.1:$SP/v1" && timeout "${EVAL_TIMEOUT_S:-18000}" dsh --profile headless $PATCH_ARGS "$TASK_FINAL" > dsh.log 2>&1 ) &
+    ( cd "$WS" && eval "$ENV_EXPORT" && export DEEPSEEK_SEARCH_BASE_URL="http://127.0.0.1:$SP/v1" && timeout "${EVAL_TIMEOUT_S:-9000}" dsh --profile headless $PATCH_ARGS "$TASK_FINAL" > dsh.log 2>&1 ) &
     local DSH_WRAP=$!
     "$PYTHON" "$RUNNER/loop_guard.py" "$WS" "$DSH_WRAP" "${LOOP_GUARD_N:-10}" 10 &
     local GUARD_PID=$!
