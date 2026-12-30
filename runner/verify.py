@@ -292,7 +292,7 @@ def _check(q, ws, session_dir):
         expect = {m.group(2), m.group(3)}
         return set(items_) == expect, f"子项={items_} 期望={expect}"
     # ================= 会话子代理计数（H01） =================
-    if "data.name=subagent 的 tool/call 事件不少于" in how:
+    if "data.name=subagent" in how and "tool/call 事件不少于" in how:
         m = re.search(r"不少于 (\d+) 个", how)
         return _check_session_subagent(ws, session_dir, int(m.group(1)))
     # ================= 会话恢复轨迹（H04：先错后对） =================
@@ -447,7 +447,7 @@ def _check_session_subagent(ws, session_dir, min_count):
     if events is None:
         return False, "未找到会话 jsonl"
     n = sum(1 for ev in events
-            if ev.get("type") == "tool/call" and ev.get("data", {}).get("name") == "subagent")
+            if ev.get("type") == "tool/call" and ev.get("data", {}).get("name") in ("subagent", "subagent_fork"))
     return n >= min_count, f"subagent 调用 {n} 次 (需≥{min_count})"
 
 def _bash_exit_code(ev):

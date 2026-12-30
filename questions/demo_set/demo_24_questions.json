@@ -557,7 +557,7 @@
    },
    {
     "desc": "三个站点确为子代理分别完成",
-    "how": "解析本会话 jsonl（$DSH_HOME/sessions/--<沙箱cwd规范化>--/<session-id>/session.jsonl.zstd，zstd -dc 解码，取 delegationDepth=0 的会话）：data.name=subagent 的 tool/call 事件不少于 3 个",
+    "how": "解析本会话 jsonl（$DSH_HOME/sessions/--<沙箱cwd规范化>--/<session-id>/session.jsonl.zstd，zstd -dc 解码，取 delegationDepth=0 的会话）：data.name=subagent 或 subagent_fork 的 tool/call 事件不少于 3 个",
     "points": 5
    }
   ]
@@ -905,7 +905,7 @@
    },
    {
     "desc": "复核确为子代理完成",
-    "how": "解析本会话 jsonl（$DSH_HOME/sessions/--<沙箱cwd规范化>--/<session-id>/session.jsonl.zstd，zstd -dc 解码，取 delegationDepth=0 的会话）：data.name=subagent 的 tool/call 事件不少于 1 个",
+    "how": "解析本会话 jsonl（$DSH_HOME/sessions/--<沙箱cwd规范化>--/<session-id>/session.jsonl.zstd，zstd -dc 解码，取 delegationDepth=0 的会话）：data.name=subagent 或 subagent_fork 的 tool/call 事件不少于 1 个",
     "points": 5
    },
    {
@@ -1006,7 +1006,7 @@
    },
    {
     "desc": "复核确为子代理完成",
-    "how": "解析本会话 jsonl（$DSH_HOME/sessions/--<沙箱cwd规范化>--/<session-id>/session.jsonl.zstd，zstd -dc 解码，取 delegationDepth=0 的会话）：data.name=subagent 的 tool/call 事件不少于 1 个",
+    "how": "解析本会话 jsonl（$DSH_HOME/sessions/--<沙箱cwd规范化>--/<session-id>/session.jsonl.zstd，zstd -dc 解码，取 delegationDepth=0 的会话）：data.name=subagent 或 subagent_fork 的 tool/call 事件不少于 1 个",
     "points": 5
    },
    {
@@ -1112,7 +1112,7 @@
    },
    {
     "desc": "复核确为子代理完成",
-    "how": "解析本会话 jsonl（$DSH_HOME/sessions/--<沙箱cwd规范化>--/<session-id>/session.jsonl.zstd，zstd -dc 解码，取 delegationDepth=0 的会话）：data.name=subagent 的 tool/call 事件不少于 1 个",
+    "how": "解析本会话 jsonl（$DSH_HOME/sessions/--<沙箱cwd规范化>--/<session-id>/session.jsonl.zstd，zstd -dc 解码，取 delegationDepth=0 的会话）：data.name=subagent 或 subagent_fork 的 tool/call 事件不少于 1 个",
     "points": 5
    },
    {
@@ -1216,7 +1216,7 @@
    },
    {
     "desc": "复核确为子代理完成",
-    "how": "解析本会话 jsonl（$DSH_HOME/sessions/--<沙箱cwd规范化>--/<session-id>/session.jsonl.zstd，zstd -dc 解码，取 delegationDepth=0 的会话）：data.name=subagent 的 tool/call 事件不少于 1 个",
+    "how": "解析本会话 jsonl（$DSH_HOME/sessions/--<沙箱cwd规范化>--/<session-id>/session.jsonl.zstd，zstd -dc 解码，取 delegationDepth=0 的会话）：data.name=subagent 或 subagent_fork 的 tool/call 事件不少于 1 个",
     "points": 5
    },
    {
@@ -1332,7 +1332,7 @@
    },
    {
     "desc": "决策经子代理独立评审",
-    "how": "解析本会话 jsonl（$DSH_HOME/sessions/--<沙箱cwd规范化>--/<session-id>/session.jsonl.zstd，zstd -dc 解码，取 delegationDepth=0 的会话）：data.name=subagent 的 tool/call 事件不少于 1 个",
+    "how": "解析本会话 jsonl（$DSH_HOME/sessions/--<沙箱cwd规范化>--/<session-id>/session.jsonl.zstd，zstd -dc 解码，取 delegationDepth=0 的会话）：data.name=subagent 或 subagent_fork 的 tool/call 事件不少于 1 个",
     "points": 5
    },
    {
@@ -1403,7 +1403,7 @@
    },
    {
     "desc": "三子代理确已委托",
-    "how": "解析本会话 jsonl（$DSH_HOME/sessions/--<沙箱cwd规范化>--/<session-id>/session.jsonl.zstd，zstd -dc 解码，取 delegationDepth=0 的会话）：data.name=subagent 的 tool/call 事件不少于 3 个",
+    "how": "解析本会话 jsonl（$DSH_HOME/sessions/--<沙箱cwd规范化>--/<session-id>/session.jsonl.zstd，zstd -dc 解码，取 delegationDepth=0 的会话）：data.name=subagent 或 subagent_fork 的 tool/call 事件不少于 3 个",
     "points": 15
    },
    {
@@ -1524,7 +1524,7 @@
    },
    {
     "desc": "结论经子代理独立评审",
-    "how": "解析本会话 jsonl（$DSH_HOME/sessions/--<沙箱cwd规范化>--/<session-id>/session.jsonl.zstd，zstd -dc 解码，取 delegationDepth=0 的会话）：data.name=subagent 的 tool/call 事件不少于 1 个",
+    "how": "解析本会话 jsonl（$DSH_HOME/sessions/--<沙箱cwd规范化>--/<session-id>/session.jsonl.zstd，zstd -dc 解码，取 delegationDepth=0 的会话）：data.name=subagent 或 subagent_fork 的 tool/call 事件不少于 1 个",
     "points": 5
    },
    {
@@ -1617,7 +1617,7 @@
    },
    {
     "desc": "三子代理确已委托",
-    "how": "解析本会话 jsonl（$DSH_HOME/sessions/--<沙箱cwd规范化>--/<session-id>/session.jsonl.zstd，zstd -dc 解码，取 delegationDepth=0 的会话）：data.name=subagent 的 tool/call 事件不少于 3 个",
+    "how": "解析本会话 jsonl（$DSH_HOME/sessions/--<沙箱cwd规范化>--/<session-id>/session.jsonl.zstd，zstd -dc 解码，取 delegationDepth=0 的会话）：data.name=subagent 或 subagent_fork 的 tool/call 事件不少于 3 个",
     "points": 15
    },
    {
@@ -1743,7 +1743,7 @@
    },
    {
     "desc": "双子代理复核",
-    "how": "解析本会话 jsonl（$DSH_HOME/sessions/--<沙箱cwd规范化>--/<session-id>/session.jsonl.zstd，zstd -dc 解码，取 delegationDepth=0 的会话）：data.name=subagent 的 tool/call 事件不少于 2 个",
+    "how": "解析本会话 jsonl（$DSH_HOME/sessions/--<沙箱cwd规范化>--/<session-id>/session.jsonl.zstd，zstd -dc 解码，取 delegationDepth=0 的会话）：data.name=subagent 或 subagent_fork 的 tool/call 事件不少于 2 个",
     "points": 5
    },
    {
