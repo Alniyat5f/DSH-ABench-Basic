@@ -58,6 +58,10 @@ EOF
   fi
   for R in $(seq 0 $((REPEATS-1))); do
     WS="$RES/sandbox/${MODEL}_${QID}_r${R}"
+    if [ "${SKIP_EXISTING:-0}" = "1" ] && [ -f "$WS/score.txt" ]; then
+      echo "[$(date +%H:%M:%S)] === skip existing $MODEL $QID 遍$R ==="
+      continue
+    fi
     echo "[$(date +%H:%M:%S)] === $MODEL $QID 遍$R (并发 $NP) ==="
     "$PYTHON" "$RUNNER/setup_sandbox.py" "$QF" "$QID" "$WS" || { echo "沙箱失败"; continue; }
     "$PYTHON" "$RUNNER/mock_server.py" "$QF" "$QID" $FP $SP > "$WS/mock.log" 2>&1 &
