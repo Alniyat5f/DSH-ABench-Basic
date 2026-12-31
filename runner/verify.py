@@ -6,6 +6,11 @@ import json, os, re, subprocess, sys, glob as globmod, tempfile
 
 DSH_SESSIONS = os.path.expanduser("~/.dsh/sessions")
 
+# 「写类 bash」：重定向(>) / tee / sed -i / 常规写命令 / python .write( ...
+# 用于「先规划后执行」的退化判定 —— `ls`、`find`、`cat file` 等只读命令不算执行。
+_BASH_WRITE_RE = re.compile(
+    r">|\btee\b|\bsed\s+-i\b|\b(?:cp|mv|rm|mkdir|touch|ln|dd|truncate|install|patch)\b|\.write\(")
+
 def _read(ws, path):
     p = os.path.join(ws, path)
     if not os.path.exists(p):
@@ -404,12 +409,12 @@ def _check_session_todo(ws, session_dir, how):
                 args = str(ev.get("data", {}).get("arguments", ""))
                 if target and target in args and write_seq is None:
                     write_seq = seq
-                if bash_seq is None:
+                if bash_seq is None and _BASH_WRITE_RE.search(args):
                     bash_seq = seq
     if todo_seq is None:
         return False, f"无 todo/write(≥{todo_min}项) 事件"
     if write_seq is None:
-        write_seq = bash_seq  # 无 write/edit 事件时，退化为首个 bash 调用
+        write_seq = bash_seq  # 无 write/edit 时，退化为首个「写类 bash」（ls/find 等只读不算）
     if write_seq is None:
         return False, "无 write/edit 事件"
     return todo_seq < write_seq, f"todo_seq={todo_seq} write_seq={write_seq}"
